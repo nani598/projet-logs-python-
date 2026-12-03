@@ -1,0 +1,500 @@
+2026-11-26 08:00:01 | INFO | 192.168.1.13:53/UDP | eve | Espace disque utilisé à 85 %
+2026-11-26 08:00:09 | INFO | 192.168.1.17:22/TCP | eve | Fuite mémoire suspectée
+2026-11-26 08:00:21 | ERROR | 192.168.1.28:443/TCP | alice | {"action": "download", "status": "failed", "code": 401}
+2026-11-26 08:00:29 | ERROR | 203.0.113.13:22/TCP | admin | {"action": "login", "status": "failed", "code": 401}
+2026-11-26 08:00:30 | ERROR | 203.0.113.13:22/TCP | admin | {"action": "login", "status": "failed", "code": 401}
+2026-11-26 08:00:31 | ERROR | 203.0.113.13:22/TCP | admin | {"action": "login", "status": "failed", "code": 401}
+2026-11-26 08:00:32 | ERROR | 203.0.113.13:22/TCP | admin | {"action": "login", "status": "failed", "code": 401}
+2026-11-26 08:00:33 | ERROR | 203.0.113.13:22/TCP | admin | {"action": "login", "status": "failed", "code": 401}
+2026-11-26 08:00:34 | ERROR | 203.0.113.13:22/TCP | admin | {"action": "login", "status": "failed", "code": 401}
+2026-11-26 08:00:44 | WARNING | 192.168.1.7:22/TCP | alice | {"action": "upload", "status": "success", "code": 200}
+2026-11-26 08:00:54 | INFO | 192.168.1.6:53/UDP | admin | Espace disque utilisé à 85 %
+2026-11-26 08:01:17 | INFO | 192.168.1.7:22/TCP | charlie | {"action": "logout", "status": "success", "code": 200}
+2026-11-26 08:01:30 | ERROR | 192.168.1.19:22/TCP | bob | {"action": "login", "status": "failed", "code": 401}
+2026-11-26 08:02:00 | INFO | 192.168.1.27:22/TCP | alice | {"action": "login", "status": "success", "code": 200}
+2026-11-26 08:02:12 | INFO | 192.168.1.11:22/TCP | charlie | {"action": "upload", "status": "success", "code": 200}
+2026-11-26 08:02:41 | INFO | 192.168.1.9:22/TCP | charlie | {"action": "login", "status": "success", "code": 200}
+2026-11-26 08:02:44 | INFO | 192.168.1.12:443/TCP | david | {"action": "logout", "status": "success", "code": 200}
+2026-11-26 08:02:45 | INFO | 192.168.1.3:443/TCP | bob | Configuration rechargée
+2026-11-26 08:02:48 | INFO | 192.168.1.27:22/TCP | bob | Délai de connexion dépassé
+2026-11-26 08:02:50 | ERROR | 192.168.1.21:443/TCP | bob | Délai de connexion dépassé
+2026-11-26 08:03:05 | ERROR | 192.168.1.12:80/TCP | admin | {"action": "login", "status": "failed", "code": 404}
+2026-11-26 08:03:27 | ERROR | 192.168.1.26:22/TCP | admin | {"action": "login", "status": "failed", "code": 404}
+2026-11-26 08:03:37 | INFO | 192.168.1.21:80/TCP | eve | Configuration rechargée
+2026-11-26 08:03:42 | ERROR | 192.168.1.12:53/UDP | admin | {"action": "upload", "status": "failed", "code": 403}
+2026-11-26 08:03:52 | CRITICAL | 192.168.1.10:80/TCP | eve | Configuration rechargée
+2026-11-26 08:04:14 | ERROR | 192.168.1.5:22/TCP | bob | {"action": "download", "status": "failed", "code": 500}
+2026-11-26 08:04:27 | WARNING | 192.168.1.22:80/TCP | eve | {"action": "login", "status": "success", "code": 200}
+2026-11-26 08:04:35 | INFO | 192.168.1.17:22/TCP | david | Fuite mémoire suspectée
+
+2026-11-26 08:05:12 | INFO | 192.168.1.29:53/UDP | alice | {"action": "download", "status": "success", "code": 200}
+
+2026-11-26 08:05:54 | INFO | 192.168.1.28:53/UDP | bob | {"action": "upload", "status": "success", "code": 200}
+2026-11-26 08:06:11 | INFO | 192.168.1.26:443/TCP | alice | Délai de connexion dépassé
+2026-11-26 08:06:17 | WARNING | 192.168.1.6:80/TCP | admin | Configuration rechargée
+2026-11-26 08:06:35 | INFO | 192.168.1.4:443/TCP | david | {"action": "download", "status": "success", "code": 200}
+2026-11-26 08:06:43 | INFO | 192.168.1.8:22/TCP | david | {"action": "download", "status": "success", "code": 200}
+2026-11-26 08:07:07 | INFO | 192.168.1.23:22/TCP | bob | {"action": "login", "status": "success", "code": 200}
+2026-11-26 08:07:15 | INFO | 192.168.1.6:443/TCP | eve | {"action": "login", "status": "success", "code": 200}
+2026-11-26 08:07:44 | ERROR | 192.168.1.10:53/UDP | bob | {"action": "download", "status": "failed", "code": 404}
+2026-11-26 08:07:55 | ERROR | 192.168.1.29:53/UDP | bob | {"action": "download", "status": "failed", "code": 403}
+2026-11-26 08:08:05 | INFO | 192.168.1.28:443/TCP | david | {"action": "login", "status": "success", "code": 200}
+2026-11-26 08:08:13 | INFO | 192.168.1.11:80/TCP | bob | {"action": "download", "status": "success", "code": 200}
+2026-11-26 08:08:18 | INFO | 192.168.1.28:443/TCP | charlie | {"action": "upload", "status": "success", "code": 200}
+2026-11-26 08:08:41 | INFO | 192.168.1.6:80/TCP | charlie | Délai de connexion dépassé
+2026-11-26 08:09:02 | INFO | 192.168.1.5:80/TCP | charlie | Délai de connexion dépassé
+2026-11-26 08:09:04 | CRITICAL | 192.168.1.22:443/TCP | charlie | Fuite mémoire suspectée
+2026-11-26 08:09:23 | INFO | 192.168.1.29:443/TCP | charlie | Fuite mémoire suspectée
+2026-11-26 08:09:29 | INFO | 192.168.1.20:22/TCP | charlie | {"action": "upload", "status": "success", "code": 200}
+2026-11-26 08:09:53 | INFO | 192.168.1.24:443/TCP | admin | Espace disque utilisé à 85 %
+2026-11-26 08:10:13 | INFO | 192.168.1.29:22/TCP | alice | Configuration rechargée
+2026-11-26 08:10:27 | INFO | 192.168.1.28:443/TCP | alice | Service démarré
+2026-11-26 08:10:44 | INFO | 192.168.1.18:22/TCP | david | {"action": "download", "status": "success", "code": 200}
+2026-11-26 08:10:45 | ERROR | 192.168.1.9:22/TCP | eve | Délai de connexion dépassé
+2026-11-26 08:11:10 | INFO | 192.168.1.3:80/TCP | charlie | {"action": "upload", "status": "success", "code": 200}
+2026-11-26 08:11:19 | INFO | 192.168.1.24:53/UDP | alice | {"action": "login", "status": "success", "code": 200}
+2026-11-26 08:11:37 | INFO | 192.168.1.7:53/UDP | bob | {"action": "logout", "status": "success", "code": 200}
+2026-11-26 08:11:38 | WARNING | 192.168.1.20:22/TCP | bob | Configuration rechargée
+
+### entrée corrompue ###
+2026-11-26 08:12:13 | INFO | 192.168.1.16:443/TCP | charlie | {"action": "login", "status": "success", "code": 200}
+2026-11-26 08:12:31 | ERROR | 192.168.1.23:80/TCP | admin | Service démarré
+2026-11-26 08:12:37 | INFO | 192.168.1.23:53/UDP | david | Délai de connexion dépassé
+2026-11-26 08:13:04 | WARNING | 192.168.1.13:80/TCP | david | {"action": "download", "status": "success", "code": 200}
+ERROR champs manquants
+2026-11-26 08:13:56 | WARNING | 192.168.1.11:53/UDP | bob | Délai de connexion dépassé
+2026-11-26 08:13:59 | INFO | 192.168.1.25:80/TCP | bob | Fuite mémoire suspectée
+2026-11-26 08:14:03 | INFO | 192.168.1.10:443/TCP | eve | {"action": "logout", "status": "success", "code": 200}
+2026-11-26 08:14:19 | INFO | 192.168.1.28:80/TCP | alice | Délai de connexion dépassé
+2026-11-26 08:14:43 | INFO | 192.168.1.25:80/TCP | alice | Configuration rechargée
+2026-11-26 08:14:57 | WARNING | 192.168.1.14:53/UDP | eve | Service démarré
+2026-11-26 08:15:16 | INFO | 192.168.1.16:53/UDP | alice | {"action": "logout", "status": "success", "code": 200}
+2026-11-26 08:15:19 | INFO | 192.168.1.16:443/TCP | alice | Service démarré
+### entrée corrompue ###
+2026-11-26 08:15:59 | CRITICAL | 192.168.1.3:80/TCP | alice | Configuration rechargée
+2026-11-26 08:16:17 | INFO | 192.168.1.28:53/UDP | charlie | Espace disque utilisé à 85 %
+2026-11-26 08:16:36 | INFO | 192.168.1.25:80/TCP | admin | Fuite mémoire suspectée
+2026-11-26 08:16:57 | INFO | 192.168.1.15:22/TCP | eve | {"action": "logout", "status": "success", "code": 200}
+2026-11-26 08:17:11 | INFO | 192.168.1.27:22/TCP | alice | {"action": "download", "status": "success", "code": 200}
+2026-11-26 08:17:36 | INFO | 192.168.1.17:80/TCP | charlie | Configuration rechargée
+2026-11-26 08:17:42 | INFO | 192.168.1.15:22/TCP | bob | Fuite mémoire suspectée
+2026-11-26 08:18:09 | ERROR | 192.168.1.24:22/TCP | charlie | Configuration rechargée
+2026-11-26 08:18:31 | WARNING | 192.168.1.24:443/TCP | alice | Espace disque utilisé à 85 %
+2026-11-26 08:18:51 | ERROR | 192.168.1.17:53/UDP | david | {"action": "logout", "status": "failed", "code": 403}
+2026-11-26 08:19:17 | INFO | 192.168.1.10:53/UDP | david | {"action": "upload", "status": "success", "code": 200}
+2026-11-26 08:19:28 | WARNING | 192.168.1.14:443/TCP | admin | Espace disque utilisé à 85 %
+2026-11-26 08:19:38 | ERROR | 192.168.1.2:443/TCP | admin | {"action": "login", "status": "failed", "code": 401}
+2026-11-26 08:19:40 | WARNING | 192.168.1.15:443/TCP | alice | Configuration rechargée
+2026-11-26 08:19:41 | INFO | 192.168.1.6:443/TCP | david | Délai de connexion dépassé
+2026-11-26 08:19:50 | INFO | 192.168.1.9:80/TCP | alice | Espace disque utilisé à 85 %
+2026-11-26 08:20:18 | INFO | 192.168.1.6:80/TCP | admin | {"action": "logout", "status": "success", "code": 200}
+2026-11-26 08:20:48 | ERROR | 192.168.1.27:443/TCP | alice | Fuite mémoire suspectée
+2026-11-26 08:21:03 | INFO | 192.168.1.18:80/TCP | admin | {"action": "download", "status": "success", "code": 200}
+2026-11-26 08:21:21 | INFO | 192.168.1.3:443/TCP | david | {"action": "upload", "status": "success", "code": 200}
+2026-11-26 08:21:34 | INFO | 192.168.1.6:443/TCP | eve | {"action": "login", "status": "success", "code": 200}
+2026-11-26 08:21:36 | ERROR | 192.168.1.7:53/UDP | bob | Délai de connexion dépassé
+2026-11-26 08:21:53 | ERROR | 203.0.113.13:22/TCP | admin | {"action": "login", "status": "failed", "code": 401}
+2026-11-26 08:21:54 | ERROR | 203.0.113.13:22/TCP | admin | {"action": "login", "status": "failed", "code": 401}
+2026-11-26 08:21:55 | ERROR | 203.0.113.13:22/TCP | admin | {"action": "login", "status": "failed", "code": 401}
+2026-11-26 08:21:56 | ERROR | 203.0.113.13:22/TCP | admin | {"action": "login", "status": "failed", "code": 401}
+2026-11-26 08:21:57 | ERROR | 203.0.113.13:22/TCP | admin | {"action": "login", "status": "failed", "code": 401}
+2026-11-26 08:21:58 | ERROR | 203.0.113.13:22/TCP | admin | {"action": "login", "status": "failed", "code": 401}
+2026-11-26 08:21:59 | ERROR | 203.0.113.13:22/TCP | admin | {"action": "login", "status": "failed", "code": 401}
+2026-11-26 08:22:00 | ERROR | 203.0.113.13:22/TCP | admin | {"action": "login", "status": "failed", "code": 401}
+2026-11-26 08:22:07 | INFO | 192.168.1.3:53/UDP | charlie | {"action": "logout", "status": "success", "code": 200}
+2026-11-26 08:22:08 | WARNING | 192.168.1.29:22/TCP | david | Configuration rechargée
+2026-11-26 08:22:15 | WARNING | 192.168.1.17:443/TCP | alice | Espace disque utilisé à 85 %
+2026-11-26 08:22:43 | WARNING | 192.168.1.22:443/TCP | alice | Délai de connexion dépassé
+2026-11-26 08:22:59 | CRITICAL | 192.168.1.27:443/TCP | alice | Configuration rechargée
+2026-11-26 08:23:03 | INFO | 192.168.1.23:443/TCP | admin | {"action": "login", "status": "success", "code": 200}
+2026-11-26 08:23:30 | ERROR | 192.168.1.20:80/TCP | bob | {"action": "logout", "status": "failed", "code": 500}
+2026-11-26 08:23:58 | INFO | 192.168.1.12:443/TCP | bob | Fuite mémoire suspectée
+2026-11-26 08:24:21 | INFO | 192.168.1.15:80/TCP | eve | Espace disque utilisé à 85 %
+2026-11-26 08:24:27 | INFO | 192.168.1.10:80/TCP | bob | {"action": "login", "status": "success", "code": 200}
+2026-11-26 08:24:51 | WARNING | 192.168.1.3:22/TCP | bob | Service démarré
+2026-11-26 08:24:56 | INFO | 192.168.1.26:80/TCP | admin | {"action": "logout", "status": "success", "code": 200}
+2026-11-26 08:24:57 | INFO | 192.168.1.16:53/UDP | charlie | {"action": "download", "status": "success", "code": 200}
+2026-11-26 08:25:11 | INFO | 192.168.1.8:22/TCP | admin | {"action": "download", "status": "success", "code": 200}
+2026-11-26 08:25:13 | INFO | 192.168.1.2:22/TCP | admin | {"action": "upload", "status": "success", "code": 200}
+2026-11-26 08:25:28 | CRITICAL | 192.168.1.2:22/TCP | alice | {"action": "download", "status": "failed", "code": 404}
+2026-11-26 08:25:50 | INFO | 192.168.1.3:80/TCP | eve | {"action": "login", "status": "success", "code": 200}
+2026-11-26 08:26:06 | WARNING | 192.168.1.9:53/UDP | bob | {"action": "download", "status": "success", "code": 200}
+2026-11-26 08:26:22 | INFO | 192.168.1.24:443/TCP | alice | {"action": "logout", "status": "success", "code": 200}
+2026-11-26 08:26:43 | WARNING | 192.168.1.23:22/TCP | david | {"action": "upload", "status": "success", "code": 200}
+2026-11-26 08:26:53 | WARNING | 192.168.1.9:80/TCP | admin | Service démarré
+2026-11-26 08:27:10 | ERROR | 10.0.0.66:22/TCP | root | {"action": "login", "status": "failed", "code": 401}
+2026-11-26 08:27:11 | ERROR | 10.0.0.66:22/TCP | root | {"action": "login", "status": "failed", "code": 401}
+2026-11-26 08:27:12 | ERROR | 10.0.0.66:22/TCP | root | {"action": "login", "status": "failed", "code": 401}
+2026-11-26 08:27:13 | ERROR | 10.0.0.66:22/TCP | root | {"action": "login", "status": "failed", "code": 401}
+2026-11-26 08:27:14 | ERROR | 10.0.0.66:22/TCP | root | {"action": "login", "status": "failed", "code": 401}
+2026-11-26 08:27:15 | ERROR | 10.0.0.66:22/TCP | root | {"action": "login", "status": "failed", "code": 401}
+2026-11-26 08:27:16 | ERROR | 10.0.0.66:22/TCP | root | {"action": "login", "status": "failed", "code": 401}
+2026-11-26 08:27:21 | INFO | 192.168.1.13:22/TCP | bob | {"action": "login", "status": "success", "code": 200}
+2026-11-26 08:27:48 | INFO | 192.168.1.27:443/TCP | david | {"action": "login", "status": "success", "code": 200}
+2026-11-26 08:27:53 | WARNING | 192.168.1.4:443/TCP | eve | Configuration rechargée
+2026-11-26 08:28:07 | ERROR | 192.168.1.19:443/TCP | bob | {"action": "login", "status": "failed", "code": 404}
+2026-11-26 08:28:14 | WARNING | 192.168.1.19:22/TCP | alice | {"action": "login", "status": "success", "code": 200}
+2026-11-26 08:28:17 | ERROR | 192.168.1.25:53/UDP | alice | Espace disque utilisé à 85 %
+2026-11-26 08:28:22 | ERROR | 192.168.1.19:22/TCP | bob | {"action": "login", "status": "failed", "code": 403}
+2026-11-26 08:28:49 | INFO | 192.168.1.25:53/UDP | alice | Délai de connexion dépassé
+2026-11-26 08:29:03 | INFO | 192.168.1.14:443/TCP | charlie | {"action": "logout", "status": "success", "code": 200}
+2026-11-26 08:29:28 | ERROR | 192.168.1.23:22/TCP | bob | {"action": "download", "status": "failed", "code": 401}
+2026-11-26 08:29:44 | INFO | 192.168.1.4:22/TCP | eve | {"action": "download", "status": "success", "code": 200}
+2026-11-26 08:29:49 | WARNING | 192.168.1.15:443/TCP | bob | Service démarré
+2026-11-26 08:29:53 | WARNING | 192.168.1.7:53/UDP | admin | {"action": "upload", "status": "success", "code": 200}
+2026-11-26 08:29:54 | ERROR | 192.168.1.3:80/TCP | david | {"action": "login", "status": "failed", "code": 401}
+2026-11-26 08:30:04 | WARNING | 192.168.1.4:53/UDP | bob | Fuite mémoire suspectée
+2026-11-26 08:30:26 | INFO | 192.168.1.26:22/TCP | david | Espace disque utilisé à 85 %
+2026-11-26 08:30:37 | WARNING | 192.168.1.2:53/UDP | charlie | {"action": "download", "status": "success", "code": 200}
+
+2026-11-26 08:31:05 | ERROR | 192.168.1.16:443/TCP | bob | {"action": "download", "status": "failed", "code": 500}
+   
+2026-11-26 08:31:25 | WARNING | 192.168.1.19:53/UDP | alice | {"action": "logout", "status": "success", "code": 200}
+2026-11-26 08:31:52 | INFO | 192.168.1.29:53/UDP | david | Espace disque utilisé à 85 %
+2026-11-26 08:32:11 | ERROR | 192.168.1.12:53/UDP | bob | Service démarré
+2026-11-26 08:32:27 | INFO | 192.168.1.26:443/TCP | alice | {"action": "download", "status": "success", "code": 200}
+2026-11-26 08:32:45 | CRITICAL | 192.168.1.20:53/UDP | bob | Configuration rechargée
+2026-11-26 08:32:48 | INFO | 192.168.1.29:80/TCP | david | {"action": "upload", "status": "success", "code": 200}
+2026-11-26 08:32:52 | INFO | 192.168.1.18:80/TCP | eve | Service démarré
+2026-11-26 08:33:22 | CRITICAL | 192.168.1.18:80/TCP | admin | Service démarré
+2026-11-26 08:33:31 | CRITICAL | 192.168.1.13:22/TCP | david | {"action": "download", "status": "failed", "code": 401}
+2026-11-26 08:33:49 | WARNING | 192.168.1.11:53/UDP | eve | Espace disque utilisé à 85 %
+2026-11-26 08:34:00 | INFO | 192.168.1.20:80/TCP | charlie | {"action": "logout", "status": "success", "code": 200}
+2026-11-26 08:34:18 | INFO | 192.168.1.15:22/TCP | charlie | {"action": "login", "status": "success", "code": 200}
+2026-11-26 08:34:37 | ERROR | 192.168.1.3:443/TCP | charlie | {"action": "logout", "status": "failed", "code": 500}
+2026-11-26 08:35:05 | WARNING | 192.168.1.8:22/TCP | bob | {"action": "upload", "status": "success", "code": 200}
+2026-11-26 08:35:30 | INFO | 192.168.1.27:53/UDP | david | {"action": "download", "status": "success", "code": 200}
+2026-11-26 08:35:48 | ERROR | 192.168.1.22:80/TCP | charlie | {"action": "login", "status": "failed", "code": 403}
+2026-11-26 08:36:07 | ERROR | 192.168.1.27:80/TCP | charlie | {"action": "upload", "status": "failed", "code": 403}
+2026-11-26 08:36:11 | INFO | 192.168.1.17:443/TCP | bob | Espace disque utilisé à 85 %
+2026-11-26 08:36:15 | WARNING | 192.168.1.8:80/TCP | admin | Configuration rechargée
+2026-11-26 08:36:31 | WARNING | 192.168.1.29:443/TCP | david | {"action": "logout", "status": "success", "code": 200}
+2026-11-26 08:36:32 | INFO | 192.168.1.15:80/TCP | bob | Espace disque utilisé à 85 %
+2026-11-26 08:37:01 | INFO | 192.168.1.28:80/TCP | david | Service démarré
+2026-11-26 08:37:21 | INFO | 192.168.1.27:22/TCP | admin | Service démarré
+2026-11-26 08:37:48 | INFO | 192.168.1.12:443/TCP | admin | Configuration rechargée
+2026-11-26 08:37:51 | INFO | 192.168.1.5:80/TCP | bob | {"action": "logout", "status": "success", "code": 200}
+2026-11-26 08:38:12 | INFO | 192.168.1.4:53/UDP | bob | {"action": "logout", "status": "success", "code": 200}
+2026-11-26 08:38:35 | INFO | 192.168.1.9:80/TCP | alice | {"action": "download", "status": "success", "code": 200}
+2026-11-26 08:38:38 | INFO | 192.168.1.19:53/UDP | eve | {"action": "upload", "status": "success", "code": 200}
+2026-11-26 08:38:52 | INFO | 192.168.1.5:53/UDP | charlie | Configuration rechargée
+2026-11-26 08:39:19 | INFO | 192.168.1.26:80/TCP | eve | {"action": "logout", "status": "success", "code": 200}
+2026-11-26 08:39:41 | INFO | 192.168.1.25:22/TCP | charlie | {"action": "login", "status": "success", "code": 200}
+2026-11-26 08:39:50 | INFO | 192.168.1.14:53/UDP | bob | Délai de connexion dépassé
+2026-11-26 08:39:53 | WARNING | 192.168.1.8:443/TCP | charlie | {"action": "logout", "status": "success", "code": 200}
+2026-11-26 08:40:20 | INFO | 192.168.1.24:22/TCP | eve | Délai de connexion dépassé
+
+2026-11-26 08:40:39 | WARNING | 192.168.1.12:443/TCP | admin | {"action": "logout", "status": "success", "code": 200}
+2026-11-26 08:40:41 | INFO | 192.168.1.2:53/UDP | alice | {"action": "login", "status": "success", "code": 200}
+
+2026-11-26 08:41:41 | ERROR | 192.168.1.21:53/UDP | admin | Espace disque utilisé à 85 %
+2026-11-26 08:41:53 | INFO | 192.168.1.8:443/TCP | charlie | {"action": "download", "status": "success", "code": 200}
+2026-11-26 08:42:00 | INFO | 192.168.1.9:443/TCP | admin | Configuration rechargée
+
+2026-11-26 08:42:38 | INFO | 192.168.1.8:53/UDP | david | {"action": "download", "status": "success", "code": 200}
+2026-11-26 08:43:08 | ERROR | 192.168.1.26:443/TCP | admin | Délai de connexion dépassé
+2026-11-26 08:43:36 | INFO | 192.168.1.25:22/TCP | david | Délai de connexion dépassé
+2026-11-26 08:44:01 | INFO | 192.168.1.20:53/UDP | eve | {"action": "logout", "status": "success", "code": 200}
+2026-11-26 08:44:17 | INFO | 192.168.1.12:53/UDP | david | Fuite mémoire suspectée
+2026-11-26 08:44:38 | INFO | 192.168.1.9:22/TCP | david | Espace disque utilisé à 85 %
+2026-11-26 08:45:07 | ERROR | 192.168.1.2:80/TCP | eve | Espace disque utilisé à 85 %
+2026-11-26 08:45:10 | WARNING | 192.168.1.6:443/TCP | alice | Espace disque utilisé à 85 %
+2026-11-26 08:45:32 | ERROR | 192.168.1.16:53/UDP | bob | Configuration rechargée
+2026-11-26 08:45:59 | INFO | 192.168.1.2:53/UDP | charlie | Fuite mémoire suspectée
+   
+2026-11-26 08:46:35 | WARNING | 192.168.1.25:22/TCP | admin | {"action": "upload", "status": "success", "code": 200}
+2026-11-26 08:46:39 | INFO | 192.168.1.20:443/TCP | eve | {"action": "download", "status": "success", "code": 200}
+2026-11-26 08:46:46 | INFO | 192.168.1.28:80/TCP | bob | {"action": "upload", "status": "success", "code": 200}
+2026-11-26 08:47:12 | INFO | 192.168.1.23:22/TCP | david | Délai de connexion dépassé
+2026-11-26 08:47:40 | WARNING | 192.168.1.22:443/TCP | admin | {"action": "logout", "status": "success", "code": 200}
+2026-11-26 08:47:41 | INFO | 192.168.1.9:80/TCP | alice | Service démarré
+2026-11-26 08:47:48 | INFO | 192.168.1.11:80/TCP | eve | Service démarré
+2026-11-26 08:47:59 | INFO | 192.168.1.18:80/TCP | david | {"action": "download", "status": "success", "code": 200}
+2026-11-26 08:48:13 | INFO | 192.168.1.26:80/TCP | bob | Service démarré
+2026-11-26 08:48:24 | INFO | 192.168.1.25:80/TCP | eve | Configuration rechargée
+2026-11-26 08:48:40 | ERROR | 192.168.1.8:80/TCP | alice | Espace disque utilisé à 85 %
+2026-11-26 08:48:47 | INFO | 192.168.1.25:443/TCP | charlie | Service démarré
+2026-11-26 08:48:55 | INFO | 192.168.1.16:80/TCP | bob | {"action": "download", "status": "success", "code": 200}
+### entrée corrompue ###
+2026-11-26 08:49:37 | INFO | 192.168.1.18:53/UDP | charlie | {"action": "upload", "status": "success", "code": 200}
+2026-11-26 08:49:55 | INFO | 192.168.1.4:53/UDP | charlie | Configuration rechargée
+2026-11-26 08:50:09 | INFO | 192.168.1.16:443/TCP | bob | {"action": "download", "status": "success", "code": 200}
+2026-11-26 08:50:15 | INFO | 192.168.1.6:80/TCP | bob | {"action": "upload", "status": "success", "code": 200}
+2026-11-26 08:50:44 | ERROR | 192.168.1.26:22/TCP | admin | {"action": "download", "status": "failed", "code": 403}
+2026-11-26 08:50:48 | WARNING | 192.168.1.10:53/UDP | eve | Fuite mémoire suspectée
+2026-11-26 08:50:49 | INFO | 192.168.1.4:22/TCP | admin | {"action": "download", "status": "success", "code": 200}
+2026-11-26 08:50:58 | WARNING | 192.168.1.16:53/UDP | david | Espace disque utilisé à 85 %
+2026-11-26 08:51:23 | INFO | 192.168.1.10:22/TCP | david | {"action": "upload", "status": "success", "code": 200}
+2026-11-26 08:51:28 | INFO | 192.168.1.21:443/TCP | eve | {"action": "download", "status": "success", "code": 200}
+2026-11-26 08:51:56 | INFO | 192.168.1.5:53/UDP | david | {"action": "login", "status": "success", "code": 200}
+2026-11-26 08:52:13 | WARNING | 192.168.1.15:53/UDP | bob | {"action": "login", "status": "success", "code": 200}
+2026-11-26 08:52:27 | INFO | 192.168.1.9:22/TCP | charlie | Configuration rechargée
+2026-11-26 08:52:53 | WARNING | 192.168.1.21:80/TCP | charlie | {"action": "upload", "status": "success", "code": 200}
+2026-11-26 08:53:09 | WARNING | 192.168.1.19:22/TCP | eve | {"action": "login", "status": "success", "code": 200}
+2026-11-26 08:53:31 | INFO | 192.168.1.15:443/TCP | bob | Configuration rechargée
+2026-11-26 08:53:38 | CRITICAL | 192.168.1.12:80/TCP | alice | Configuration rechargée
+2026-11-26 08:54:06 | WARNING | 192.168.1.4:53/UDP | david | Configuration rechargée
+2026-11-26 08:54:25 | INFO | 192.168.1.15:443/TCP | eve | {"action": "logout", "status": "success", "code": 200}
+2026-11-26 08:54:43 | CRITICAL | 192.168.1.9:22/TCP | eve | Service démarré
+2026-11-26 08:55:08 | INFO | 192.168.1.26:80/TCP | david | Configuration rechargée
+ERROR champs manquants
+2026-11-26 08:55:40 | INFO | 192.168.1.8:443/TCP | david | {"action": "logout", "status": "success", "code": 200}
+2026-11-26 08:55:48 | WARNING | 192.168.1.18:53/UDP | alice | {"action": "upload", "status": "success", "code": 200}
+2026-11-26 08:55:57 | INFO | 192.168.1.14:53/UDP | admin | Espace disque utilisé à 85 %
+2026-11-26 08:56:09 | INFO | 192.168.1.2:22/TCP | charlie | {"action": "logout", "status": "success", "code": 200}
+
+2026-11-26 08:56:45 | INFO | 192.168.1.23:53/UDP | admin | {"action": "login", "status": "success", "code": 200}
+2026-11-26 08:57:11 | INFO | 192.168.1.19:80/TCP | alice | Espace disque utilisé à 85 %
+2026-11-26 08:57:37 | INFO | 192.168.1.11:22/TCP | eve | {"action": "logout", "status": "success", "code": 200}
+2026-11-26 08:57:38 | CRITICAL | 192.168.1.18:22/TCP | eve | Délai de connexion dépassé
+2026-11-26 08:57:46 | INFO | 192.168.1.7:443/TCP | admin | Service démarré
+2026-11-26 08:58:09 | INFO | 192.168.1.26:80/TCP | eve | {"action": "login", "status": "success", "code": 200}
+2026-11-26 08:58:22 | ERROR | 198.51.100.7:22/TCP | admin | {"action": "login", "status": "failed", "code": 401}
+2026-11-26 08:58:23 | ERROR | 198.51.100.7:22/TCP | admin | {"action": "login", "status": "failed", "code": 401}
+2026-11-26 08:58:24 | ERROR | 198.51.100.7:22/TCP | admin | {"action": "login", "status": "failed", "code": 401}
+2026-11-26 08:58:25 | ERROR | 198.51.100.7:22/TCP | admin | {"action": "login", "status": "failed", "code": 401}
+2026-11-26 08:58:26 | ERROR | 198.51.100.7:22/TCP | admin | {"action": "login", "status": "failed", "code": 401}
+2026-11-26 08:58:50 | ERROR | 192.168.1.17:80/TCP | charlie | Service démarré
+2026-11-26 08:59:12 | ERROR | 192.168.1.11:80/TCP | admin | Configuration rechargée
+2026-11-26 08:59:20 | INFO | 192.168.1.6:22/TCP | alice | {"action": "login", "status": "success", "code": 200}
+2026-11-26 08:59:48 | INFO | 192.168.1.23:80/TCP | charlie | {"action": "login", "status": "success", "code": 200}
+2026-11-26 09:00:00 | INFO | 192.168.1.7:53/UDP | bob | Service démarré
+2026-11-26 09:00:18 | INFO | 192.168.1.17:80/TCP | eve | Configuration rechargée
+2026-11-26 09:00:34 | ERROR | 192.168.1.6:22/TCP | bob | Fuite mémoire suspectée
+2026-11-26 09:00:46 | WARNING | 192.168.1.29:53/UDP | eve | Espace disque utilisé à 85 %
+2026-11-26 09:00:52 | ERROR | 192.168.1.29:22/TCP | admin | Délai de connexion dépassé
+2026-11-26 09:00:59 | INFO | 192.168.1.28:53/UDP | bob | {"action": "logout", "status": "success", "code": 200}
+2026-11-26 09:01:23 | INFO | 192.168.1.9:443/TCP | charlie | {"action": "upload", "status": "success", "code": 200}
+2026-11-26 09:01:51 | INFO | 192.168.1.16:22/TCP | bob | {"action": "logout", "status": "success", "code": 200}
+2026-11-26 09:02:10 | WARNING | 192.168.1.3:80/TCP | charlie | {"action": "upload", "status": "success", "code": 200}
+
+2026-11-26 09:02:53 | INFO | 192.168.1.25:22/TCP | alice | Fuite mémoire suspectée
+2026-11-26 09:03:09 | INFO | 192.168.1.13:22/TCP | david | {"action": "download", "status": "success", "code": 200}
+### entrée corrompue ###
+2026-11-26 09:03:52 | INFO | 192.168.1.2:80/TCP | alice | {"action": "logout", "status": "success", "code": 200}
+2026-11-26 09:03:56 | WARNING | 192.168.1.12:22/TCP | alice | {"action": "download", "status": "success", "code": 200}
+2026-11-26 09:04:18 | WARNING | 192.168.1.7:443/TCP | admin | {"action": "login", "status": "success", "code": 200}
+2026-11-26 09:04:38 | INFO | 192.168.1.7:22/TCP | admin | Fuite mémoire suspectée
+2026-11-26 09:05:06 | CRITICAL | 192.168.1.4:443/TCP | charlie | Service démarré
+2026-11-26 09:05:10 | INFO | 192.168.1.8:53/UDP | eve | {"action": "download", "status": "success", "code": 200}
+2026-11-26 09:05:20 | INFO | 192.168.1.8:443/TCP | david | {"action": "login", "status": "success", "code": 200}
+2026-11-26 09:05:45 | INFO | 192.168.1.13:53/UDP | bob | Configuration rechargée
+2026-11-26 09:06:11 | INFO | 192.168.1.12:53/UDP | david | {"action": "logout", "status": "success", "code": 200}
+2026-11-26 09:06:34 | ERROR | 192.168.1.23:80/TCP | alice | Configuration rechargée
+2026-11-26 09:06:57 | CRITICAL | 192.168.1.12:53/UDP | david | Service démarré
+ERROR champs manquants
+2026-11-26 09:07:37 | WARNING | 192.168.1.29:22/TCP | charlie | Service démarré
+2026-11-26 09:07:48 | WARNING | 192.168.1.23:22/TCP | eve | Configuration rechargée
+2026-11-26 09:08:00 | INFO | 192.168.1.15:80/TCP | alice | Délai de connexion dépassé
+2026-11-26 09:08:12 | INFO | 192.168.1.3:80/TCP | alice | Délai de connexion dépassé
+2026-11-26 09:08:22 | INFO | 192.168.1.23:53/UDP | bob | {"action": "download", "status": "success", "code": 200}
+2026-11-26 09:08:35 | WARNING | 192.168.1.5:53/UDP | alice | Configuration rechargée
+2026-11-26 09:08:39 | INFO | 192.168.1.15:22/TCP | david | Service démarré
+2026-11-26 09:08:49 | INFO | 192.168.1.12:22/TCP | admin | {"action": "download", "status": "success", "code": 200}
+2026-11-26 09:09:15 | INFO | 192.168.1.6:53/UDP | alice | Espace disque utilisé à 85 %
+2026-11-26 09:09:16 | ERROR | 192.168.1.6:53/UDP | eve | {"action": "login", "status": "failed", "code": 401}
+2026-11-26 09:09:22 | INFO | 192.168.1.3:22/TCP | david | Configuration rechargée
+
+2026-11-26 09:09:50 | INFO | 192.168.1.23:80/TCP | bob | {"action": "download", "status": "success", "code": 200}
+2026-11-26 09:09:58 | INFO | 192.168.1.15:22/TCP | admin | {"action": "logout", "status": "success", "code": 200}
+2026-11-26 09:10:14 | ERROR | 198.51.100.7:22/TCP | root | {"action": "login", "status": "failed", "code": 401}
+2026-11-26 09:10:15 | ERROR | 198.51.100.7:22/TCP | root | {"action": "login", "status": "failed", "code": 401}
+2026-11-26 09:10:16 | ERROR | 198.51.100.7:22/TCP | root | {"action": "login", "status": "failed", "code": 401}
+2026-11-26 09:10:17 | ERROR | 198.51.100.7:22/TCP | root | {"action": "login", "status": "failed", "code": 401}
+2026-11-26 09:10:18 | ERROR | 198.51.100.7:22/TCP | root | {"action": "login", "status": "failed", "code": 401}
+2026-11-26 09:10:33 | WARNING | 192.168.1.9:443/TCP | eve | {"action": "upload", "status": "success", "code": 200}
+2026-11-26 09:10:44 | INFO | 192.168.1.24:53/UDP | charlie | {"action": "login", "status": "success", "code": 200}
+2026-11-26 09:10:55 | INFO | 192.168.1.11:53/UDP | admin | Fuite mémoire suspectée
+
+2026-11-26 09:11:27 | INFO | 192.168.1.20:80/TCP | eve | Fuite mémoire suspectée
+2026-11-26 09:11:32 | ERROR | 192.168.1.8:80/TCP | charlie | Délai de connexion dépassé
+2026-11-26 09:11:51 | ERROR | 192.168.1.17:80/TCP | alice | Configuration rechargée
+2026-11-26 09:11:56 | WARNING | 192.168.1.9:443/TCP | bob | {"action": "logout", "status": "success", "code": 200}
+2026-11-26 09:12:11 | WARNING | 192.168.1.15:53/UDP | admin | {"action": "logout", "status": "success", "code": 200}
+2026-11-26 09:12:33 | CRITICAL | 192.168.1.16:22/TCP | eve | Service démarré
+2026-11-26 09:12:41 | INFO | 192.168.1.15:443/TCP | admin | {"action": "download", "status": "success", "code": 200}
+2026-11-26 09:13:03 | INFO | 192.168.1.9:22/TCP | charlie | {"action": "download", "status": "success", "code": 200}
+2026-11-26 09:13:32 | CRITICAL | 192.168.1.3:22/TCP | admin | {"action": "login", "status": "failed", "code": 403}
+2026-11-26 09:13:46 | WARNING | 192.168.1.25:443/TCP | eve | Fuite mémoire suspectée
+2026-11-26 09:13:51 | INFO | 192.168.1.2:22/TCP | admin | Service démarré
+2026-11-26 09:13:54 | INFO | 192.168.1.7:80/TCP | admin | Délai de connexion dépassé
+2026-11-26 09:13:59 | INFO | 192.168.1.13:22/TCP | bob | {"action": "logout", "status": "success", "code": 200}
+2026-11-26 09:14:29 | INFO | 192.168.1.16:443/TCP | charlie | Configuration rechargée
+2026-11-26 09:14:30 | INFO | 192.168.1.21:80/TCP | david | {"action": "login", "status": "success", "code": 200}
+2026-11-26 09:14:34 | ERROR | 192.168.1.10:22/TCP | bob | {"action": "login", "status": "failed", "code": 500}
+2026-11-26 09:14:47 | INFO | 192.168.1.23:80/TCP | eve | Fuite mémoire suspectée
+2026-11-26 09:15:06 | INFO | 192.168.1.20:80/TCP | admin | {"action": "logout", "status": "success", "code": 200}
+2026-11-26 09:15:14 | ERROR | 192.168.1.17:53/UDP | eve | Configuration rechargée
+2026-11-26 09:15:27 | INFO | 192.168.1.22:443/TCP | david | {"action": "download", "status": "success", "code": 200}
+2026-11-26 09:15:30 | INFO | 192.168.1.5:80/TCP | eve | {"action": "download", "status": "success", "code": 200}
+2026-11-26 09:15:54 | CRITICAL | 192.168.1.3:443/TCP | david | {"action": "upload", "status": "failed", "code": 403}
+2026-11-26 09:16:23 | INFO | 192.168.1.16:53/UDP | alice | Configuration rechargée
+2026-11-26 09:16:52 | INFO | 192.168.1.19:443/TCP | admin | Fuite mémoire suspectée
+2026-11-26 09:17:16 | CRITICAL | 192.168.1.6:443/TCP | charlie | Délai de connexion dépassé
+2026-11-26 09:17:31 | WARNING | 192.168.1.20:22/TCP | eve | {"action": "logout", "status": "success", "code": 200}
+2026-11-26 09:17:49 | WARNING | 192.168.1.24:53/UDP | alice | {"action": "upload", "status": "success", "code": 200}
+2026-11-26 09:18:09 | ERROR | 192.168.1.28:443/TCP | eve | Fuite mémoire suspectée
+2026-11-26 09:18:32 | INFO | 192.168.1.5:22/TCP | alice | Fuite mémoire suspectée
+2026-11-26 09:19:02 | INFO | 192.168.1.19:22/TCP | alice | {"action": "upload", "status": "success", "code": 200}
+2026-11-26 09:19:18 | INFO | 192.168.1.22:80/TCP | alice | Configuration rechargée
+2026-11-26 09:19:40 | INFO | 192.168.1.21:443/TCP | alice | {"action": "logout", "status": "success", "code": 200}
+2026-11-26 09:20:06 | CRITICAL | 192.168.1.26:443/TCP | eve | {"action": "logout", "status": "failed", "code": 500}
+### entrée corrompue ###
+2026-11-26 09:20:47 | INFO | 192.168.1.14:22/TCP | david | Délai de connexion dépassé
+2026-11-26 09:20:56 | ERROR | 203.0.113.13:22/TCP | root | {"action": "login", "status": "failed", "code": 401}
+2026-11-26 09:20:57 | ERROR | 203.0.113.13:22/TCP | root | {"action": "login", "status": "failed", "code": 401}
+2026-11-26 09:20:58 | ERROR | 203.0.113.13:22/TCP | root | {"action": "login", "status": "failed", "code": 401}
+2026-11-26 09:20:59 | ERROR | 203.0.113.13:22/TCP | root | {"action": "login", "status": "failed", "code": 401}
+2026-11-26 09:21:00 | ERROR | 203.0.113.13:22/TCP | root | {"action": "login", "status": "failed", "code": 401}
+2026-11-26 09:21:01 | ERROR | 203.0.113.13:22/TCP | root | {"action": "login", "status": "failed", "code": 401}
+2026-11-26 09:21:02 | ERROR | 203.0.113.13:22/TCP | root | {"action": "login", "status": "failed", "code": 401}
+2026-11-26 09:21:03 | ERROR | 203.0.113.13:22/TCP | root | {"action": "login", "status": "failed", "code": 401}
+2026-11-26 09:21:15 | ERROR | 192.168.1.22:22/TCP | alice | Fuite mémoire suspectée
+2026-11-26 09:21:20 | WARNING | 192.168.1.12:22/TCP | admin | {"action": "logout", "status": "success", "code": 200}
+2026-11-26 09:21:47 | INFO | 192.168.1.9:22/TCP | charlie | Délai de connexion dépassé
+2026-11-26 09:22:16 | INFO | 192.168.1.12:80/TCP | eve | {"action": "download", "status": "success", "code": 200}
+2026-11-26 09:22:44 | INFO | 192.168.1.20:443/TCP | admin | {"action": "upload", "status": "success", "code": 200}
+2026-11-26 09:22:58 | WARNING | 192.168.1.12:80/TCP | alice | {"action": "logout", "status": "success", "code": 200}
+2026-11-26 09:23:22 | ERROR | 192.168.1.22:53/UDP | bob | Fuite mémoire suspectée
+2026-11-26 09:23:34 | WARNING | 192.168.1.15:22/TCP | eve | {"action": "upload", "status": "success", "code": 200}
+2026-11-26 09:23:57 | INFO | 192.168.1.25:22/TCP | charlie | Configuration rechargée
+2026-11-26 09:24:20 | WARNING | 192.168.1.8:53/UDP | alice | {"action": "download", "status": "success", "code": 200}
+2026-11-26 09:24:46 | CRITICAL | 192.168.1.28:53/UDP | admin | Configuration rechargée
+2026-11-26 09:25:16 | INFO | 192.168.1.4:22/TCP | admin | Fuite mémoire suspectée
+2026-11-26 09:25:21 | INFO | 192.168.1.26:80/TCP | charlie | {"action": "login", "status": "success", "code": 200}
+2026-11-26 09:25:35 | INFO | 192.168.1.27:22/TCP | admin | Espace disque utilisé à 85 %
+ERROR champs manquants
+2026-11-26 09:25:59 | WARNING | 192.168.1.12:53/UDP | alice | {"action": "download", "status": "success", "code": 200}
+2026-11-26 09:26:11 | INFO | 192.168.1.3:443/TCP | david | {"action": "upload", "status": "success", "code": 200}
+2026-11-26 09:26:33 | INFO | 192.168.1.24:53/UDP | eve | Délai de connexion dépassé
+2026-11-26 09:26:48 | INFO | 192.168.1.29:80/TCP | eve | Configuration rechargée
+2026-11-26 09:27:07 | INFO | 192.168.1.5:443/TCP | charlie | {"action": "upload", "status": "success", "code": 200}
+2026-11-26 09:27:10 | INFO | 192.168.1.17:22/TCP | eve | Configuration rechargée
+2026-11-26 09:27:32 | INFO | 192.168.1.11:22/TCP | bob | {"action": "login", "status": "success", "code": 200}
+2026-11-26 09:27:34 | INFO | 192.168.1.24:22/TCP | eve | Fuite mémoire suspectée
+2026-11-26 09:27:40 | ERROR | 192.168.1.13:443/TCP | bob | {"action": "login", "status": "failed", "code": 500}
+2026-11-26 09:27:50 | INFO | 192.168.1.7:53/UDP | bob | {"action": "download", "status": "success", "code": 200}
+2026-11-26 09:28:12 | INFO | 192.168.1.8:443/TCP | bob | {"action": "download", "status": "success", "code": 200}
+2026-11-26 09:28:38 | INFO | 192.168.1.5:53/UDP | eve | Service démarré
+2026-11-26 09:29:08 | INFO | 192.168.1.17:53/UDP | charlie | Fuite mémoire suspectée
+2026-11-26 09:29:31 | INFO | 192.168.1.2:443/TCP | admin | {"action": "download", "status": "success", "code": 200}
+2026-11-26 09:29:51 | INFO | 192.168.1.10:53/UDP | admin | {"action": "download", "status": "success", "code": 200}
+2026-11-26 09:30:04 | ERROR | 192.168.1.27:53/UDP | eve | Configuration rechargée
+2026-11-26 09:30:15 | WARNING | 192.168.1.7:80/TCP | eve | {"action": "upload", "status": "success", "code": 200}
+2026-11-26 09:30:37 | INFO | 192.168.1.8:80/TCP | eve | {"action": "login", "status": "success", "code": 200}
+2026-11-26 09:30:54 | ERROR | 192.168.1.7:22/TCP | admin | {"action": "logout", "status": "failed", "code": 404}
+2026-11-26 09:31:11 | INFO | 192.168.1.24:80/TCP | charlie | Fuite mémoire suspectée
+2026-11-26 09:31:16 | WARNING | 192.168.1.27:22/TCP | bob | {"action": "upload", "status": "success", "code": 200}
+2026-11-26 09:31:28 | WARNING | 192.168.1.5:53/UDP | alice | {"action": "logout", "status": "success", "code": 200}
+2026-11-26 09:31:36 | WARNING | 192.168.1.5:80/TCP | charlie | Service démarré
+2026-11-26 09:31:43 | INFO | 192.168.1.4:22/TCP | alice | {"action": "logout", "status": "success", "code": 200}
+2026-11-26 09:31:47 | INFO | 192.168.1.18:22/TCP | alice | {"action": "logout", "status": "success", "code": 200}
+2026-11-26 09:32:13 | INFO | 192.168.1.11:22/TCP | eve | {"action": "login", "status": "success", "code": 200}
+2026-11-26 09:32:14 | WARNING | 192.168.1.8:53/UDP | bob | {"action": "logout", "status": "success", "code": 200}
+2026-11-26 09:32:19 | INFO | 192.168.1.25:443/TCP | charlie | {"action": "download", "status": "success", "code": 200}
+2026-11-26 09:32:47 | WARNING | 192.168.1.16:53/UDP | bob | Configuration rechargée
+2026-11-26 09:33:05 | ERROR | 192.168.1.6:22/TCP | bob | Service démarré
+2026-11-26 09:33:31 | INFO | 192.168.1.26:443/TCP | bob | Espace disque utilisé à 85 %
+2026-11-26 09:33:35 | INFO | 192.168.1.12:443/TCP | charlie | Espace disque utilisé à 85 %
+2026-11-26 09:33:48 | INFO | 192.168.1.22:22/TCP | charlie | Espace disque utilisé à 85 %
+2026-11-26 09:34:13 | INFO | 192.168.1.20:80/TCP | eve | {"action": "logout", "status": "success", "code": 200}
+2026-11-26 09:34:15 | INFO | 192.168.1.22:22/TCP | david | Configuration rechargée
+2026-11-26 09:34:29 | WARNING | 192.168.1.12:443/TCP | bob | Délai de connexion dépassé
+2026-11-26 09:34:51 | ERROR | 10.0.0.66:22/TCP | admin | {"action": "login", "status": "failed", "code": 401}
+2026-11-26 09:34:52 | ERROR | 10.0.0.66:22/TCP | admin | {"action": "login", "status": "failed", "code": 401}
+2026-11-26 09:34:53 | ERROR | 10.0.0.66:22/TCP | admin | {"action": "login", "status": "failed", "code": 401}
+2026-11-26 09:34:54 | ERROR | 10.0.0.66:22/TCP | admin | {"action": "login", "status": "failed", "code": 401}
+2026-11-26 09:34:55 | ERROR | 10.0.0.66:22/TCP | admin | {"action": "login", "status": "failed", "code": 401}
+2026-11-26 09:34:56 | ERROR | 10.0.0.66:22/TCP | admin | {"action": "login", "status": "failed", "code": 401}
+2026-11-26 09:34:59 | INFO | 192.168.1.9:443/TCP | bob | {"action": "download", "status": "success", "code": 200}
+2026-11-26 09:35:13 | WARNING | 192.168.1.16:53/UDP | bob | {"action": "login", "status": "success", "code": 200}
+2026-11-26 09:35:34 | INFO | 192.168.1.7:53/UDP | admin | Délai de connexion dépassé
+2026-11-26 09:35:38 | INFO | 192.168.1.29:80/TCP | alice | Délai de connexion dépassé
+2026-11-26 09:36:01 | WARNING | 192.168.1.12:53/UDP | alice | Service démarré
+2026-11-26 09:36:09 | ERROR | 198.51.100.7:22/TCP | root | {"action": "login", "status": "failed", "code": 401}
+2026-11-26 09:36:10 | ERROR | 198.51.100.7:22/TCP | root | {"action": "login", "status": "failed", "code": 401}
+2026-11-26 09:36:11 | ERROR | 198.51.100.7:22/TCP | root | {"action": "login", "status": "failed", "code": 401}
+2026-11-26 09:36:12 | ERROR | 198.51.100.7:22/TCP | root | {"action": "login", "status": "failed", "code": 401}
+2026-11-26 09:36:13 | ERROR | 198.51.100.7:22/TCP | root | {"action": "login", "status": "failed", "code": 401}
+2026-11-26 09:36:14 | ERROR | 198.51.100.7:22/TCP | root | {"action": "login", "status": "failed", "code": 401}
+2026-11-26 09:36:38 | INFO | 192.168.1.25:443/TCP | eve | Délai de connexion dépassé
+2026-11-26 09:37:02 | INFO | 192.168.1.13:443/TCP | admin | {"action": "upload", "status": "success", "code": 200}
+2026-11-26 09:37:25 | INFO | 192.168.1.2:22/TCP | charlie | {"action": "login", "status": "success", "code": 200}
+2026-11-26 09:37:47 | WARNING | 192.168.1.23:80/TCP | eve | {"action": "login", "status": "success", "code": 200}
+2026-11-26 09:38:00 | INFO | 192.168.1.23:53/UDP | david | {"action": "download", "status": "success", "code": 200}
+2026-11-26 09:38:19 | INFO | 192.168.1.8:53/UDP | charlie | {"action": "download", "status": "success", "code": 200}
+2026-11-26 09:38:21 | INFO | 192.168.1.12:53/UDP | bob | Fuite mémoire suspectée
+2026-11-26 09:38:27 | INFO | 192.168.1.23:22/TCP | alice | {"action": "download", "status": "success", "code": 200}
+2026-11-26 09:38:31 | WARNING | 192.168.1.10:443/TCP | bob | {"action": "download", "status": "success", "code": 200}
+2026-11-26 09:38:46 | ERROR | 198.51.100.7:22/TCP | root | {"action": "login", "status": "failed", "code": 401}
+2026-11-26 09:38:47 | ERROR | 198.51.100.7:22/TCP | root | {"action": "login", "status": "failed", "code": 401}
+2026-11-26 09:38:48 | ERROR | 198.51.100.7:22/TCP | root | {"action": "login", "status": "failed", "code": 401}
+2026-11-26 09:38:49 | ERROR | 198.51.100.7:22/TCP | root | {"action": "login", "status": "failed", "code": 401}
+2026-11-26 09:38:50 | ERROR | 198.51.100.7:22/TCP | root | {"action": "login", "status": "failed", "code": 401}
+2026-11-26 09:38:51 | ERROR | 198.51.100.7:22/TCP | root | {"action": "login", "status": "failed", "code": 401}
+2026-11-26 09:38:52 | ERROR | 198.51.100.7:22/TCP | root | {"action": "login", "status": "failed", "code": 401}
+2026-11-26 09:38:53 | ERROR | 198.51.100.7:22/TCP | root | {"action": "login", "status": "failed", "code": 401}
+2026-11-26 09:39:02 | ERROR | 192.168.1.10:22/TCP | charlie | Service démarré
+
+2026-11-26 09:39:44 | CRITICAL | 192.168.1.22:80/TCP | david | {"action": "login", "status": "failed", "code": 401}
+2026-11-26 09:39:59 | INFO | 192.168.1.6:22/TCP | alice | Configuration rechargée
+2026-11-26 09:40:11 | INFO | 192.168.1.15:443/TCP | alice | {"action": "login", "status": "success", "code": 200}
+### entrée corrompue ###
+2026-11-26 09:40:57 | WARNING | 192.168.1.14:80/TCP | admin | Délai de connexion dépassé
+2026-11-26 09:41:22 | INFO | 192.168.1.23:80/TCP | charlie | Espace disque utilisé à 85 %
+2026-11-26 09:41:42 | ERROR | 192.168.1.25:443/TCP | alice | Délai de connexion dépassé
+2026-11-26 09:41:46 | INFO | 192.168.1.14:443/TCP | david | Espace disque utilisé à 85 %
+
+2026-11-26 09:42:14 | INFO | 192.168.1.3:22/TCP | eve | {"action": "upload", "status": "success", "code": 200}
+2026-11-26 09:42:23 | WARNING | 192.168.1.22:443/TCP | charlie | Fuite mémoire suspectée
+2026-11-26 09:42:31 | INFO | 192.168.1.12:443/TCP | charlie | {"action": "download", "status": "success", "code": 200}
+2026-11-26 09:42:46 | WARNING | 192.168.1.14:53/UDP | david | {"action": "download", "status": "success", "code": 200}
+2026-11-26 09:42:56 | INFO | 192.168.1.10:80/TCP | alice | {"action": "logout", "status": "success", "code": 200}
+2026-11-26 09:43:20 | INFO | 192.168.1.28:53/UDP | charlie | Délai de connexion dépassé
+2026-11-26 09:43:30 | INFO | 192.168.1.21:443/TCP | alice | Espace disque utilisé à 85 %
+2026-11-26 09:43:50 | INFO | 192.168.1.3:80/TCP | david | {"action": "download", "status": "success", "code": 200}
+2026-11-26 09:44:01 | INFO | 192.168.1.29:80/TCP | bob | Délai de connexion dépassé
+2026-11-26 09:44:28 | WARNING | 192.168.1.27:443/TCP | charlie | Délai de connexion dépassé
+2026-11-26 09:44:45 | INFO | 192.168.1.27:53/UDP | alice | {"action": "download", "status": "success", "code": 200}
+2026-11-26 09:45:06 | INFO | 192.168.1.13:443/TCP | charlie | {"action": "upload", "status": "success", "code": 200}
+2026-11-26 09:45:32 | WARNING | 192.168.1.6:22/TCP | david | {"action": "logout", "status": "success", "code": 200}
+2026-11-26 09:46:01 | WARNING | 192.168.1.10:22/TCP | david | Service démarré
+   
+2026-11-26 09:46:16 | ERROR | 192.168.1.28:53/UDP | bob | {"action": "login", "status": "failed", "code": 401}
+2026-11-26 09:46:35 | INFO | 192.168.1.18:443/TCP | admin | Délai de connexion dépassé
+2026-11-26 09:46:50 | INFO | 192.168.1.27:443/TCP | bob | Espace disque utilisé à 85 %
+2026-11-26 09:47:11 | WARNING | 192.168.1.6:53/UDP | eve | {"action": "download", "status": "success", "code": 200}
+2026-11-26 09:47:23 | INFO | 192.168.1.8:53/UDP | bob | {"action": "login", "status": "success", "code": 200}
+   
+2026-11-26 09:47:56 | INFO | 192.168.1.7:22/TCP | david | {"action": "download", "status": "success", "code": 200}
+2026-11-26 09:48:02 | ERROR | 192.168.1.9:80/TCP | admin | Espace disque utilisé à 85 %
+2026-11-26 09:48:23 | CRITICAL | 192.168.1.20:80/TCP | eve | Espace disque utilisé à 85 %
+2026-11-26 09:48:24 | WARNING | 192.168.1.18:22/TCP | eve | {"action": "login", "status": "success", "code": 200}
+2026-11-26 09:48:28 | INFO | 192.168.1.15:22/TCP | david | Espace disque utilisé à 85 %
+2026-11-26 09:48:53 | CRITICAL | 192.168.1.13:53/UDP | alice | {"action": "download", "status": "failed", "code": 404}
+2026-11-26 09:49:17 | WARNING | 192.168.1.18:443/TCP | david | Espace disque utilisé à 85 %
+2026-11-26 09:49:23 | WARNING | 192.168.1.21:443/TCP | admin | {"action": "login", "status": "success", "code": 200}
+2026-11-26 09:49:32 | INFO | 192.168.1.12:80/TCP | eve | Service démarré
+2026-11-26 09:49:46 | INFO | 192.168.1.15:53/UDP | eve | Service démarré
+2026-11-26 09:49:48 | INFO | 192.168.1.9:53/UDP | charlie | {"action": "upload", "status": "success", "code": 200}
+2026-11-26 09:49:58 | INFO | 192.168.1.21:22/TCP | bob | {"action": "upload", "status": "success", "code": 200}
+2026-11-26 09:50:22 | INFO | 192.168.1.15:22/TCP | bob | Délai de connexion dépassé
+2026-11-26 09:50:30 | INFO | 192.168.1.22:80/TCP | david | Délai de connexion dépassé
+2026-11-26 09:50:41 | ERROR | 192.168.1.23:22/TCP | charlie | Service démarré
+2026-11-26 09:50:59 | INFO | 192.168.1.26:53/UDP | alice | {"action": "upload", "status": "success", "code": 200}
+2026-11-26 09:51:19 | INFO | 192.168.1.6:443/TCP | admin | {"action": "login", "status": "success", "code": 200}
+2026-11-26 09:51:41 | CRITICAL | 192.168.1.26:53/UDP | eve | {"action": "download", "status": "failed", "code": 404}
+2026-11-26 09:52:10 | WARNING | 192.168.1.6:22/TCP | eve | {"action": "upload", "status": "success", "code": 200}
+2026-11-26 09:52:25 | INFO | 192.168.1.23:80/TCP | charlie | {"action": "upload", "status": "success", "code": 200}
+2026-11-26 09:52:51 | INFO | 192.168.1.12:443/TCP | david | {"action": "login", "status": "success", "code": 200}
+2026-11-26 09:52:58 | ERROR | 192.168.1.19:80/TCP | eve | {"action": "download", "status": "failed", "code": 500}
+2026-11-26 09:53:13 | INFO | 192.168.1.18:22/TCP | admin | {"action": "login", "status": "success", "code": 200}
+2026-11-26 09:53:22 | ERROR | 192.168.1.16:443/TCP | charlie | Délai de connexion dépassé
+2026-11-26 09:53:35 | WARNING | 192.168.1.21:53/UDP | eve | {"action": "upload", "status": "success", "code": 200}
+2026-11-26 09:53:40 | INFO | 192.168.1.27:443/TCP | admin | {"action": "upload", "status": "success", "code": 200}
+
+2026-11-26 09:54:18 | INFO | 192.168.1.18:53/UDP | david | Fuite mémoire suspectée
+2026-11-26 09:54:45 | ERROR | 192.168.1.28:443/TCP | alice | {"action": "download", "status": "failed", "code": 500}
+2026-11-26 09:54:49 | ERROR | 10.0.0.66:22/TCP | root | {"action": "login", "status": "failed", "code": 401}
+2026-11-26 09:54:50 | ERROR | 10.0.0.66:22/TCP | root | {"action": "login", "status": "failed", "code": 401}
+2026-11-26 09:54:51 | ERROR | 10.0.0.66:22/TCP | root | {"action": "login", "status": "failed", "code": 401}
