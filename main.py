@@ -220,7 +220,7 @@ def executer_analyse(
 
 
 def afficher_menu() -> None:
-    print("\n========== MENU ==========")
+    print("\n        MENU          ")
     print("1. Lecture et nettoyage (modules 1 et 2)")
     print("2. Agrégation et détection (module 3)")
     print("3. Règles de sécurité (module 4)")

@@ -51,7 +51,7 @@ python main.py --menu
 ```
 
 ```
-========== MENU ==========
+ MENU
 1. Lecture et nettoyage (modules 1 et 2)
 2. Agrégation et détection (module 3)
 3. Règles de sécurité (module 4)
@@ -101,7 +101,7 @@ projet_logs/
 │   ├── analysis.py
 │   ├── rules.py
 │   └── audit.py
-├── reports/
+├── rapport/
 │   └── rapport_final.ipynb
 └── tests/
     ├── test_generator.py
@@ -117,18 +117,3 @@ projet_logs/
 | `rules.py` | module 4 : moteur de règles de sécurité | `*args`, `**kwargs`, fonctions passées en paramètre |
 | `audit.py` | module 4 : rapport sur les variables en mémoire | `globals()`, `locals()` |
 | `main.py` | point d'entrée et menu | `argparse`, `match-case`, gestion des erreurs |
-
-## Où trouver chaque exigence
-
-| Exigence de l'énoncé | Fonction |
-| --- | --- |
-| Lecture ligne par ligne avec `yield` | `lire_fichier_journal` (`ingestion.py`) |
-| Plusieurs fichiers avec `yield from` | `lire_plusieurs_fichiers` (`ingestion.py`) |
-| Ligne transformée en dictionnaire | `analyser_ligne` (`ingestion.py`) |
-| `filter`, `map` et `lambda` | `construire_chaine_traitement` (`pipeline.py`) |
-| `match-case` | `classer_evenement` (`pipeline.py`) |
-| `set`, `frozenset` et opérations d'ensembles | `adresses_ip_actives`, `LISTE_NOIRE`, `comparer_liste_noire` (`analysis.py`) |
-| `defaultdict` | `compter_par_champ`, `grouper_tentatives_connexion` (`analysis.py`) |
-| Force brute avec `while`, `for`, `break`, `continue`, `else` | `trouver_series_echecs` (`analysis.py`) |
-| `apply_security_rules(*args, **kwargs)` | `apply_security_rules` (`rules.py`) |
-| `globals()` et `locals()` | `exporter_rapport_audit` (`audit.py`) |
