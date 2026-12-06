@@ -1,4 +1,6 @@
 import sys
+import textwrap
+import types
 from datetime import datetime
 from pathlib import Path
 from typing import Any
@@ -34,15 +36,63 @@ def auditer_contexte(
 
 
 def formater_section(titre: str, entrees: list[EntreeAudit]) -> str:
+    # la colonne Nom s'adapte au nom le plus long pour rester alignée
+    largeur = max([len("Nom")] + [len(entree[0]) for entree in entrees])
     lignes = [
-        f"{titre} ({len(entrees)} variables)",
-        f"{'Nom':28} {'Type':22} {'Taille (octets)':>15}  Aperçu",
+        titre,
+        f"  {'Nom':{largeur}}  {'Type':12} {'Taille (octets)':>15}  Aperçu",
     ]
     for nom, nom_type, taille_octets, apercu in entrees:
         lignes.append(
-            f"{nom:28} {nom_type:22} {taille_octets:>15}  {apercu}"
+            f"  {nom:{largeur}}  {nom_type:12} {taille_octets:>15}  {apercu}"
         )
     return "\n".join(lignes)
+
+
+# range une variable globale dans une catégorie avec un match-case
+def categorie_variable(valeur: Any) -> str:
+    match valeur:
+        case types.ModuleType():
+            return "modules"
+        case types.FunctionType() | types.BuiltinFunctionType():
+            return "fonctions"
+        case type() | types.GenericAlias():
+            return "classes et types"
+        case _:
+            return "données"
+
+
+def formater_globales(contexte_global: dict[str, Any]) -> str:
+    noms_par_categorie: dict[str, list[str]] = {
+        "données": [], "fonctions": [], "modules": [],
+        "classes et types": [],
+    }
+    for nom, valeur in sorted(contexte_global.items()):
+        if not nom.startswith("_"):
+            noms_par_categorie[categorie_variable(valeur)].append(nom)
+
+    total = sum(len(noms) for noms in noms_par_categorie.values())
+    resume = ", ".join(
+        f"{len(noms)} {categorie}"
+        for categorie, noms in noms_par_categorie.items()
+    )
+    # pour les données on garde le tableau complet,
+    # pour le reste on liste juste les noms
+    donnees = {
+        nom: contexte_global[nom] for nom in noms_par_categorie["données"]
+    }
+    parties = [
+        f"VARIABLES GLOBALES (globals) : {total} variables\n  {resume}",
+        formater_section("Données", auditer_contexte(donnees)),
+    ]
+    for categorie in ("fonctions", "modules", "classes et types"):
+        noms = noms_par_categorie[categorie]
+        parties.append(textwrap.fill(
+            f"{categorie.capitalize()} ({len(noms)}) : {', '.join(noms)}",
+            width=79,
+            subsequent_indent="  ",
+        ))
+    return "\n\n".join(parties)
 
 
 
@@ -54,17 +104,17 @@ def exporter_rapport_audit(
         contexte_local: dict[str, Any],
         chemin_sortie: str | Path = Path("reports") / "audit.txt",
 ) -> Path:
+    # on met les locales en premier, c'est elles qui décrivent l'analyse
+    entrees_locales = auditer_contexte(contexte_local)
     rapport = "\n\n".join([
-        f"Rapport d'audit\nGénéré le "
-        f"{datetime.now():%d/%m/%Y à %H:%M:%S}",
+        f"RAPPORT D'AUDIT (généré le "
+        f"{datetime.now():%d/%m/%Y à %H:%M:%S})",
         formater_section(
-            "Variables globales (globals)",
-            auditer_contexte(contexte_global),
+            "VARIABLES LOCALES (locals) : "
+            f"{len(entrees_locales)} variables",
+            entrees_locales,
         ),
-        formater_section(
-            "Variables locales (locals)",
-            auditer_contexte(contexte_local),
-        ),
+        formater_globales(contexte_global),
     ])
     chemin_sortie = Path(chemin_sortie)
     # mkdir crée le dossier reports s'il existe pas encore
