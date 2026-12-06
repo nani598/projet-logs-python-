@@ -14,7 +14,7 @@ Le programme lit des fichiers de logs de serveur et les analyse. Il enlève les 
 
 Les fichiers sont lus ligne par ligne avec des générateurs, donc on ne charge jamais tout le fichier en RAM.
 
-Les fichiers de test sont dans `data/`. On les a créés nous-mêmes avec `logengine/generator.py` : ce sont de faux logs dans lesquels on a mis exprès des lignes vides, des lignes corrompues et quelques attaques, pour vérifier que tout est bien détecté.
+Les fichiers de test sont dans `data/`. On les a créés nous-mêmes avec `logengine/module1/generator.py` : ce sont de faux logs dans lesquels on a mis exprès des lignes vides, des lignes corrompues et quelques attaques, pour vérifier que tout est bien détecté.
 
 ## Installation
 
@@ -102,12 +102,16 @@ projet_logs/
 │   └── server_2.log
 ├── logengine/
 │   ├── __init__.py
-│   ├── generator.py
-│   ├── ingestion.py
-│   ├── pipeline.py
-│   ├── analysis.py
-│   ├── rules.py
-│   └── audit.py
+│   ├── module1/
+│   │   ├── generator.py
+│   │   └── ingestion.py
+│   ├── module2/
+│   │   └── pipeline.py
+│   ├── module3/
+│   │   └── analysis.py
+│   └── module4/
+│       ├── rules.py
+│       └── audit.py
 ├── reports/
 │   └── rapport_final.ipynb
 └── tests/
