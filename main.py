@@ -1,6 +1,7 @@
 import argparse
 import sys
 from collections import defaultdict
+from datetime import timedelta
 from itertools import islice
 from collections.abc import Iterator
 from pathlib import Path
@@ -13,6 +14,8 @@ from logengine.module3.analysis import (
     comparer_liste_noire,
     compter_par_champ,
     detecter_force_brute,
+    grouper_tentatives_connexion,
+    trouver_series_echecs,
 )
 from logengine.module4.audit import exporter_rapport_audit, resumer_audit
 from logengine.module1.generator import generer_fichier_journaux
@@ -29,6 +32,7 @@ from logengine.module2.pipeline import (
     normaliser_enregistrement,
 )
 from logengine.module4.rules import (
+    apply_security_rules,
     compter_alertes_securite,
     regle_adresse_bannie,
     regle_echec_compte_privilegie,
@@ -45,6 +49,18 @@ NOMS_REGLES = {
     "regle_niveau_critique": "Niveau critique",
     "regle_port_non_autorise": "Port non autorisé",
     "regle_echec_compte_privilegie": "Échec de compte privilégié",
+}
+
+# phrases plus claires pour les opérations d'ensembles du module 3
+PHRASES_ENSEMBLES = {
+    "union (|)": "IP actives ou dans la liste noire (|)",
+    "intersection (&)": "IP actives et dans la liste noire (&)",
+    "différence (actives - liste noire)":
+        "IP actives mais pas dans la liste noire (-)",
+    "différence (liste noire - actives)":
+        "IP de la liste noire qu'on ne voit pas (-)",
+    "différence symétrique (^)":
+        "IP d'un seul des deux côtés (^)",
 }
 
 
@@ -212,6 +228,88 @@ def detail_lecture(fichiers: list[Path], nombre: int | None) -> None:
         print(f"  {nom_fichier}, ligne {numero:>4} | {raison:16} | {ligne!r}")
 
 
+# choix 2 du menu : pour chaque IP suspecte on montre sa première
+# attaque, ça permet de voir les échecs à quelques secondes d'écart
+def detail_agregation(
+        fichiers: list[Path],
+        seuil: int,
+        ecart_maximal: int,
+) -> None:
+    tentatives_par_ip = grouper_tentatives_connexion(
+        nouveau_flux_journaux(fichiers))
+    afficher_titre("Première attaque de chaque IP suspecte")
+    for adresse_ip, tentatives in tentatives_par_ip.items():
+        series = trouver_series_echecs(
+            tentatives, seuil, timedelta(seconds=ecart_maximal))
+        if not series:
+            continue
+        debut_serie, longueur = series[0]
+        print(
+            f"\n{adresse_ip} : {len(series)} attaques, "
+            f"voici la première ({longueur} échecs d'affilée)"
+        )
+        # les deux fichiers peuvent se chevaucher dans le temps,
+        # donc on trie les échecs par heure avant de prendre la série
+        echecs = sorted(
+            (
+                (nom_fichier, numero_ligne, enregistrement)
+                for nom_fichier, numero_ligne, enregistrement
+                in journaux_nettoyes_avec_origine(fichiers)
+                if enregistrement["connection"][0] == adresse_ip
+                and enregistrement["timestamp"] >= debut_serie
+                and classer_evenement(enregistrement)
+                == "échec de connexion"
+            ),
+            key=lambda echec: echec[2]["timestamp"],
+        )
+        for nom_fichier, numero_ligne, enregistrement in echecs[:longueur]:
+            _, port, protocole = enregistrement["connection"]
+            print(
+                f"  {enregistrement['timestamp']:%d/%m %H:%M:%S}  "
+                f"{enregistrement['user']:6} port {port}/{protocole}  "
+                f"login échoué  ({nom_fichier}, ligne {numero_ligne})"
+            )
+
+
+# choix 3 du menu : 2 exemples d'alerte par règle, pour voir
+# à quoi ressemble une alerte (nom de la règle, message)
+def detail_regles(
+        fichiers: list[Path],
+        seuil: int,
+        ecart_maximal: int,
+) -> None:
+    adresses_suspectes = detecter_force_brute(
+        nouveau_flux_journaux(fichiers),
+        seuil=seuil,
+        ecart_max_secondes=ecart_maximal,
+    )
+    alertes = apply_security_rules(
+        regle_adresse_bannie,
+        regle_niveau_critique,
+        regle_port_non_autorise,
+        regle_echec_compte_privilegie,
+        enregistrements=nouveau_flux_journaux(fichiers),
+        liste_noire=LISTE_NOIRE | set(adresses_suspectes),
+        ports_autorises=frozenset({53, 80, 443}),
+        utilisateurs_surveilles=("admin", "root"),
+    )
+    exemples: defaultdict[str, list[str]] = defaultdict(list)
+    for nom_regle, message in alertes:
+        # on évite de montrer deux fois le même message
+        if len(exemples[nom_regle]) < 2 and (
+                message not in exemples[nom_regle]):
+            exemples[nom_regle].append(message)
+        # dès qu'on a 2 exemples pour chaque règle on arrête le moteur
+        if len(exemples) == len(NOMS_REGLES) and all(
+                len(messages) == 2 for messages in exemples.values()):
+            break
+    afficher_titre("Exemples d'alertes (2 par règle)")
+    for nom_regle, messages in exemples.items():
+        print(f"\n{NOMS_REGLES.get(nom_regle, nom_regle)}")
+        for message in messages:
+            print(f"  {message}")
+
+
 def etape_lecture(fichiers: list[Path]) -> None:
     afficher_titre("Lecture et nettoyage")
     total_lignes = sum(1 for _ in lire_plusieurs_fichiers(fichiers))
@@ -238,9 +336,15 @@ def etape_agregation(
         f"IP actives : {len(adresses_actives)} | IP avec erreurs : "
         f"{len(adresses_avec_erreurs)}"
     )
+    print(f"Liste noire : {', '.join(sorted(LISTE_NOIRE))}")
     for nom_operation, resultat in comparer_liste_noire(
             adresses_actives, LISTE_NOIRE).items():
-        print(f"  {nom_operation:35} -> {len(resultat)} IP")
+        phrase = PHRASES_ENSEMBLES.get(nom_operation, nom_operation)
+        ligne = f"  {phrase:45} {len(resultat):>3} IP"
+        # quand il y a peu d'IP on les écrit, sinon c'est illisible
+        if len(resultat) <= 5:
+            ligne += f" : {', '.join(sorted(resultat))}"
+        print(ligne)
 
     print("\nJournaux par niveau")
     for niveau, nombre in sorted(
@@ -370,8 +474,10 @@ def lancer_menu(
                 detail_lecture(fichiers, demander_nombre_lignes())
             case "2":
                 etape_agregation(fichiers, seuil, ecart_maximal)
+                detail_agregation(fichiers, seuil, ecart_maximal)
             case "3":
                 etape_regles(fichiers, seuil, ecart_maximal)
+                detail_regles(fichiers, seuil, ecart_maximal)
             case "4":
                 etape_audit(fichiers, seuil, ecart_maximal)
             case "5":
