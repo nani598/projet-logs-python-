@@ -16,7 +16,7 @@ from logengine.module3.analysis import (
     compter_par_champ,
     detecter_force_brute,
 )
-from logengine.module4.audit import exporter_rapport_audit
+from logengine.module4.audit import exporter_rapport_audit, resumer_audit
 from logengine.module1.generator import generer_fichier_journaux
 from logengine.module1.ingestion import (
     EnregistrementJournal,
@@ -48,6 +48,18 @@ NOMS_REGLES = {
     "regle_niveau_critique": "Niveau critique",
     "regle_port_non_autorise": "Port non autorisé",
     "regle_echec_compte_privilegie": "Échec de compte privilégié",
+}
+
+# phrases plus claires pour les opérations d'ensembles du module 3
+PHRASES_ENSEMBLES = {
+    "union (|)": "IP actives ou dans la liste noire (|)",
+    "intersection (&)": "IP actives et dans la liste noire (&)",
+    "différence (actives - liste noire)":
+        "IP actives mais pas dans la liste noire (-)",
+    "différence (liste noire - actives)":
+        "IP de la liste noire qu'on ne voit pas (-)",
+    "différence symétrique (^)":
+        "IP d'un seul des deux côtés (^)",
 }
 
 
@@ -247,7 +259,8 @@ def detail_agregation(
     afficher_titre("Comparaison avec la liste noire")
     for nom_operation, resultat in comparer_liste_noire(
             adresses_actives, LISTE_NOIRE).items():
-        afficher_adresses(nom_operation, resultat)
+        afficher_adresses(
+            PHRASES_ENSEMBLES.get(nom_operation, nom_operation), resultat)
 
     adresses_suspectes = detecter_force_brute(
         nouveau_flux_journaux(fichiers),
@@ -300,16 +313,6 @@ def detail_regles(
         print(f"{numero:>4} | {nom_affiche:28} | {message}")
 
 
-# choix 4 du menu : on relit le rapport écrit par audit.py
-def detail_audit() -> None:
-    chemin_rapport = DOSSIER_RAPPORTS / "audit.txt"
-    afficher_titre(f"Contenu de {chemin_rapport}")
-    try:
-        print(chemin_rapport.read_text(encoding="utf-8"))
-    except OSError as erreur:
-        print(f"Impossible de lire le rapport : {erreur}")
-
-
 def etape_lecture(fichiers: list[Path]) -> None:
     afficher_titre("Lecture et nettoyage")
     total_lignes = sum(1 for _ in lire_plusieurs_fichiers(fichiers))
@@ -338,7 +341,8 @@ def etape_agregation(
     )
     for nom_operation, resultat in comparer_liste_noire(
             adresses_actives, LISTE_NOIRE).items():
-        print(f"  {nom_operation:35} -> {len(resultat)} IP")
+        phrase = PHRASES_ENSEMBLES.get(nom_operation, nom_operation)
+        print(f"  {phrase:45} {len(resultat):>3} IP")
 
     print("\nJournaux par niveau")
     for niveau, nombre in sorted(
@@ -418,6 +422,9 @@ def etape_audit(
         seuil=seuil,
         ecart_max_secondes=ecart_maximal,
     )
+    # à l'écran on affiche juste un résumé, le détail est dans le fichier
+    afficher_titre("Audit")
+    print(resumer_audit(globals(), locals()))
     # globals() c'est les variables de main.py,
     # locals() celles de cette fonction
     chemin_rapport = exporter_rapport_audit(
@@ -425,12 +432,7 @@ def etape_audit(
         locals(),
         DOSSIER_RAPPORTS / "audit.txt",
     )
-    afficher_titre("Audit")
-    print(
-        f"{len(adresses_actives)} IP, {len(compteurs_niveaux)} niveaux et "
-        f"{len(adresses_suspectes)} IP suspectes enregistrés dans l'audit"
-    )
-    print(f"Rapport enregistré : {chemin_rapport}")
+    print(f"Rapport complet : {chemin_rapport}")
 
 
 def executer_analyse(
@@ -478,7 +480,6 @@ def lancer_menu(
                     fichiers, seuil, ecart_maximal, demander_nombre_lignes())
             case "4":
                 etape_audit(fichiers, seuil, ecart_maximal)
-                detail_audit()
             case "5":
                 executer_analyse(fichiers, seuil, ecart_maximal)
             case "6":

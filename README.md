@@ -64,7 +64,7 @@ Pour les choix 1 à 4, on a d'abord un résumé puis le détail :
 - 1 : les logs lus et nettoyés, champ par champ, puis les lignes supprimées avec la raison
 - 2 : les IP trouvées, les comparaisons avec la liste noire et les échecs de connexion des IP suspectes
 - 3 : les alertes une par une
-- 4 : le contenu de `reports/audit.txt`
+- 4 : un résumé de l'audit, le rapport complet est enregistré dans `reports/audit.txt`
 
 Le programme demande combien de lignes afficher. On peut taper un nombre, `tout`, ou juste Entrée (10 par défaut).
 
