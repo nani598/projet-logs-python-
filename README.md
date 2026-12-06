@@ -56,6 +56,8 @@ python main.py --menu
 4. Audit globals / locals (module 4)
 5. Tout exécuter
 6. Afficher les premières lignes des journaux
+7. Générer les fichiers de journaux de test
+
 0. Quitter
 ```
 
