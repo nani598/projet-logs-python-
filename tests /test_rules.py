@@ -1,9 +1,9 @@
 import unittest
 from datetime import datetime, timedelta
 
-from logengine.analysis import detecter_force_brute
-from logengine.ingestion import EnregistrementJournal
-from logengine.rules import (
+from logengine.module3.analysis import detecter_force_brute
+from logengine.module1.ingestion import EnregistrementJournal
+from logengine.module4.rules import (
     apply_security_rules,
     compter_alertes_securite,
     regle_adresse_bannie,

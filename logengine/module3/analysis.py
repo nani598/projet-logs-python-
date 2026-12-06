@@ -2,7 +2,7 @@ from collections import defaultdict
 from collections.abc import Iterable
 from datetime import datetime, timedelta
 
-from logengine.ingestion import EnregistrementJournal
+from logengine.module1.ingestion import EnregistrementJournal
 
 LISTE_NOIRE: frozenset[str] = frozenset({
     "10.0.0.66",
@@ -160,8 +160,8 @@ if __name__ == "__main__":
     from collections.abc import Iterator
     from pathlib import Path
 
-    from logengine.ingestion import lire_plusieurs_fichiers
-    from logengine.pipeline import construire_chaine_traitement
+    from logengine.module1.ingestion import lire_plusieurs_fichiers
+    from logengine.module2.pipeline import construire_chaine_traitement
 
     FICHIERS = [
         Path("data") / "server_1.log",

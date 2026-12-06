@@ -1,7 +1,7 @@
 from collections.abc import Iterable, Iterator
 from datetime import datetime
 
-from logengine.ingestion import (
+from logengine.module1.ingestion import (
     Connexion,
     EnregistrementJournal,
     analyser_ligne,
@@ -96,7 +96,7 @@ def classer_evenement(
 if __name__ == "__main__":
     from pathlib import Path
 
-    from logengine.ingestion import lire_plusieurs_fichiers
+    from logengine.module1.ingestion import lire_plusieurs_fichiers
 
     fichiers = [
         Path("data") / "server_1.log",

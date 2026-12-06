@@ -2,8 +2,8 @@ from collections import defaultdict
 from collections.abc import Callable, Iterable, Iterator
 from typing import Any
 
-from logengine.analysis import LISTE_NOIRE
-from logengine.ingestion import EnregistrementJournal
+from logengine.module3.analysis import LISTE_NOIRE
+from logengine.module1.ingestion import EnregistrementJournal
 
 RegleSecurite = Callable[..., str | None]
 
@@ -115,8 +115,8 @@ def compter_alertes_securite(
 if __name__ == "__main__":
     from pathlib import Path
 
-    from logengine.ingestion import lire_plusieurs_fichiers
-    from logengine.pipeline import construire_chaine_traitement
+    from logengine.module1.ingestion import lire_plusieurs_fichiers
+    from logengine.module2.pipeline import construire_chaine_traitement
 
     fichiers = [
         Path("data") / "server_1.log",

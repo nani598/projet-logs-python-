@@ -4,7 +4,7 @@ from itertools import islice
 from collections.abc import Iterator
 from pathlib import Path
 
-from logengine.analysis import (
+from logengine.module3.analysis import (
     LISTE_NOIRE,
     adresses_ip_actives,
     adresses_ip_avec_erreurs,
@@ -12,11 +12,11 @@ from logengine.analysis import (
     compter_par_champ,
     detecter_force_brute,
 )
-from logengine.audit import exporter_rapport_audit
-from logengine.generator import generer_fichier_journaux
-from logengine.ingestion import EnregistrementJournal, lire_plusieurs_fichiers
-from logengine.pipeline import construire_chaine_traitement
-from logengine.rules import (
+from logengine.module4.audit import exporter_rapport_audit
+from logengine.module1.generator import generer_fichier_journaux
+from logengine.module1.ingestion import EnregistrementJournal, lire_plusieurs_fichiers
+from logengine.module2.pipeline import construire_chaine_traitement
+from logengine.module4.rules import (
     compter_alertes_securite,
     regle_adresse_bannie,
     regle_echec_compte_privilegie,
