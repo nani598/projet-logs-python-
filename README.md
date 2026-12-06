@@ -1,28 +1,24 @@
-# Projet Python : moteur d'analyse de journaux
+# Projet Python - Analyse de logs
 
-Projet final de Python, ING3.
+Projet final de Python (ING3), fait en trinôme.
 
-## Membres du groupe
+## Groupe
 
 Naila BENZIDOUN 
-Lisa AMIROUCHE  
-Jade MOUASSI 
+Lisa AMIROUCHE 
+JADE MOUASSI 
 
-## Présentation
+## Le projet
 
-Notre programme analyse des fichiers de journaux (logs) d'un serveur. Il lit les fichiers ligne par ligne, supprime les lignes vides ou corrompues, nettoie les données, calcule des statistiques et détecte les comportements suspects, comme les attaques par force brute (plusieurs échecs de connexion d'affilée depuis la même adresse IP).
+Le programme lit des fichiers de logs de serveur et les analyse. Il enlève les lignes vides ou cassées, remet les données au propre, fait des statistiques sur les IP et les niveaux d'erreur, et repère les attaques par force brute (plein d'échecs de connexion à la suite depuis la même IP). Il applique aussi des règles de sécurité et génère un petit rapport d'audit sur les variables en mémoire.
 
-Les fichiers ne sont jamais chargés entièrement en mémoire : la lecture se fait avec des générateurs.
+Les fichiers sont lus ligne par ligne avec des générateurs, donc on ne charge jamais tout le fichier en RAM.
 
-## Prérequis
-
-- Python 3.10 ou plus récent
-- Le moteur utilise uniquement la bibliothèque standard de Python
-- `ipykernel` est nécessaire seulement pour ouvrir le rapport (notebook)
+Les fichiers de test sont dans `data/`. On les a créés nous-mêmes avec `logengine/generator.py` : ce sont de faux logs dans lesquels on a mis exprès des lignes vides, des lignes corrompues et quelques attaques, pour vérifier que tout est bien détecté.
 
 ## Installation
 
-Dans un terminal, à la racine du projet :
+Il faut Python 3.10 minimum. Dans un terminal, à la racine du projet :
 
 ```powershell
 python -m venv .venv
@@ -30,28 +26,30 @@ python -m venv .venv
 pip install -r requirements.txt
 ```
 
-Si PowerShell bloque l'activation du venv :
+Si Windows refuse d'activer le venv, lancer d'abord :
 
 ```powershell
 Set-ExecutionPolicy -Scope CurrentUser RemoteSigned
 ```
 
-## Utilisation
+Le programme n'utilise que la bibliothèque standard. Le `requirements.txt` sert surtout pour `ipykernel`, qui permet d'ouvrir le notebook.
 
-Lancer toute l'analyse :
+## Lancer le programme
+
+Pour tout lancer d'un coup :
 
 ```powershell
 python main.py
 ```
 
-Ouvrir le menu pour lancer chaque partie séparément :
+Pour avoir le menu et lancer les modules un par un :
 
 ```powershell
 python main.py --menu
 ```
 
 ```
- MENU
+ MENU PROJET 
 1. Lecture et nettoyage (modules 1 et 2)
 2. Agrégation et détection (module 3)
 3. Règles de sécurité (module 4)
@@ -61,17 +59,26 @@ python main.py --menu
 0. Quitter
 ```
 
-Autres options :
+Pour les choix 1 à 4, on a d'abord un résumé puis le détail :
 
-| Commande | Effet |
-| --- | --- |
-| `python main.py --generer` | recrée les fichiers de test puis lance l'analyse |
-| `python main.py --seuil 6` | une attaque = 6 échecs d'affilée au lieu de 5 |
-| `python main.py --ecart-maximal 30` | 30 secondes maximum entre deux échecs au lieu de 10 |
-| `python main.py data/server_1.log` | analyse un seul fichier |
-| `python main.py --help` | affiche l'aide |
+- 1 : les logs lus et nettoyés, champ par champ, puis les lignes supprimées avec la raison
+- 2 : les IP trouvées, les comparaisons avec la liste noire et les échecs de connexion des IP suspectes
+- 3 : les alertes une par une
+- 4 : le contenu de `reports/audit.txt`
 
-Le rapport d'audit est créé dans `reports/audit.txt`.
+Le programme demande combien de lignes afficher. On peut taper un nombre, `tout`, ou juste Entrée (10 par défaut).
+
+Le choix 6 montre les lignes brutes des fichiers, sans traitement. C'est pratique pour comparer avec le choix 1.
+
+Quelques options en plus :
+
+```powershell
+python main.py --generer            # recrée les fichiers de test
+python main.py --seuil 6            # 6 échecs à la suite pour parler d'attaque (5 par défaut)
+python main.py --ecart-maximal 30   # 30 s max entre deux échecs (10 par défaut)
+python main.py data/server_1.log    # analyser un seul fichier
+python main.py --help
+```
 
 ## Tests
 
@@ -81,9 +88,9 @@ python -m unittest discover -s tests
 
 ## Rapport
 
-Le rapport est le notebook `reports/rapport_final.ipynb`. Pour l'ouvrir dans VS Code, choisir le kernel `.venv` puis cliquer sur « Run All ».
+Le rapport est dans `reports/rapport_final.ipynb`. Dans VS Code, choisir le kernel `.venv` puis faire « Run All ».
 
-## Organisation du projet
+## Organisation
 
 ```
 projet_logs/
@@ -101,19 +108,21 @@ projet_logs/
 │   ├── analysis.py
 │   ├── rules.py
 │   └── audit.py
-├── rapport/
+├── reports/
 │   └── rapport_final.ipynb
 └── tests/
     ├── test_generator.py
     └── test_rules.py
 ```
 
-| Fichier | Rôle | Notions utilisées |
-| --- | --- | --- |
-| `generator.py` | crée les journaux de test | `random`, graine fixe |
-| `ingestion.py` | module 1 : lecture et découpage des lignes | `yield`, `yield from`, dictionnaires, tuples |
-| `pipeline.py` | module 2 : filtrage, nettoyage et classement | `map`, `filter`, `lambda`, `match-case` |
-| `analysis.py` | module 3 : statistiques et détection de force brute | `set`, `frozenset`, `defaultdict`, `while`, `for`, `break`, `continue`, `else` de boucle |
-| `rules.py` | module 4 : moteur de règles de sécurité | `*args`, `**kwargs`, fonctions passées en paramètre |
-| `audit.py` | module 4 : rapport sur les variables en mémoire | `globals()`, `locals()` |
-| `main.py` | point d'entrée et menu | `argparse`, `match-case`, gestion des erreurs |
+- `generator.py` : crée les faux logs de test
+- `ingestion.py` (module 1) : lecture des fichiers avec `yield` et `yield from`, chaque ligne devient un dictionnaire, la connexion est un tuple (IP, port, protocole)
+- `pipeline.py` (module 2) : nettoyage avec `map`, `filter` et `lambda`, classement des logs avec `match-case`
+- `analysis.py` (module 3) : IP avec `set` et `frozenset`, comptages avec `defaultdict`, détection de force brute avec `while`, `for`, `break`, `continue` et le `else` de boucle
+- `rules.py` (module 4) : `apply_security_rules(*args, **kwargs)`, les règles sont des fonctions passées en paramètre
+- `audit.py` (module 4) : rapport sur les variables avec `globals()` et `locals()`
+- `main.py` : point d'entrée, options en ligne de commande et menu
+
+## Résultats sur nos fichiers de test
+
+Sur les 1500 lignes, 1409 logs sont gardés et 91 lignes sont supprimées (61 vides, 30 corrompues). Le programme trouve 31 IP actives et 3 IP qui font des attaques : 203.0.113.13, 10.0.0.66 et 198.51.100.7. La dernière n'était pas dans la liste noire, elle est ajoutée avant de passer les règles de sécurité.
