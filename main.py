@@ -1,10 +1,14 @@
 import argparse
+import ipaddress
 import sys
+import textwrap
+from collections import defaultdict
 from itertools import islice
 from collections.abc import Iterator
 from pathlib import Path
+from typing import Any
 
-from logengine.module3.analysis import (
+from logengine.analysis import (
     LISTE_NOIRE,
     adresses_ip_actives,
     adresses_ip_avec_erreurs,
@@ -12,11 +16,22 @@ from logengine.module3.analysis import (
     compter_par_champ,
     detecter_force_brute,
 )
-from logengine.module4.audit import exporter_rapport_audit
-from logengine.module1.generator import generer_fichier_journaux
-from logengine.module1.ingestion import EnregistrementJournal, lire_plusieurs_fichiers
-from logengine.module2.pipeline import construire_chaine_traitement
-from logengine.module4.rules import (
+from logengine.audit import exporter_rapport_audit
+from logengine.generator import generer_fichier_journaux
+from logengine.ingestion import (
+    EnregistrementJournal,
+    analyser_ligne,
+    lire_fichier_journal,
+    lire_plusieurs_fichiers,
+)
+from logengine.pipeline import (
+    NIVEAUX_VALIDES,
+    classer_evenement,
+    construire_chaine_traitement,
+    normaliser_enregistrement,
+)
+from logengine.rules import (
+    apply_security_rules,
     compter_alertes_securite,
     regle_adresse_bannie,
     regle_echec_compte_privilegie,
@@ -81,19 +96,207 @@ def nouveau_flux_journaux(
     return construire_chaine_traitement(lire_plusieurs_fichiers(fichiers))
 
 
-def afficher_journaux(fichiers: list[Path], nombre: int = 10) -> None:
-    afficher_titre(f"Les {nombre} premières lignes des journaux")
+def afficher_journaux(
+        fichiers: list[Path],
+        nombre: int | None = 10,
+) -> None:
+    afficher_titre(
+        f"{texte_nombre(nombre).replace('premiers', 'premières')} "
+        "lignes brutes des fichiers")
     lignes = lire_plusieurs_fichiers(fichiers)
     for numero, ligne in enumerate(islice(lignes, nombre), start=1):
         print(f"{numero:>3} | {ligne}")
 
 
-def demander_nombre_lignes() -> int:
-    reponse = input("Combien de lignes afficher ? (10 par défaut) : ")
-    reponse = reponse.strip()
-    if reponse.isdigit() and int(reponse) > 0:
+def demander_nombre_lignes() -> int | None:
+    reponse = input(
+        "Combien afficher ? (10 par défaut, 0 pour aucun, "
+        "\"tout\" pour tout afficher) : ")
+    reponse = reponse.strip().lower()
+    if reponse == "tout":
+        return None
+    if reponse.isdigit():
         return int(reponse)
     return 10
+
+
+def texte_nombre(nombre: int | None) -> str:
+    return "Tous les" if nombre is None else f"Les {nombre} premiers"
+
+
+def afficher_adresses(titre: str, adresses: set[str] | frozenset[str]) -> None:
+    adresses_triees = sorted(adresses, key=ipaddress.ip_address)
+    contenu = ", ".join(adresses_triees) or "aucune"
+    print(textwrap.fill(
+        f"{titre} ({len(adresses)}) : {contenu}",
+        width=100,
+        initial_indent="  ",
+        subsequent_indent="      ",
+    ))
+
+
+def raison_rejet(ligne: str) -> str | None:
+    if not ligne.strip():
+        return "ligne vide"
+    enregistrement = analyser_ligne(ligne)
+    if enregistrement is None:
+        return "format invalide"
+    enregistrement = normaliser_enregistrement(enregistrement)
+    if enregistrement["level"] not in NIVEAUX_VALIDES:
+        return "niveau inconnu"
+    if enregistrement["user"] == "":
+        return "utilisateur vide"
+    return None
+
+
+def lignes_avec_origine(
+        fichiers: list[Path],
+) -> Iterator[tuple[str, int, str]]:
+    for chemin_fichier in fichiers:
+        for numero, ligne in enumerate(
+                lire_fichier_journal(chemin_fichier), start=1):
+            yield chemin_fichier.name, numero, ligne
+
+
+def journaux_nettoyes_avec_origine(
+        fichiers: list[Path],
+) -> Iterator[tuple[str, int, EnregistrementJournal]]:
+    for nom_fichier, numero, ligne in lignes_avec_origine(fichiers):
+        enregistrement = next(construire_chaine_traitement([ligne]), None)
+        if enregistrement is not None:
+            yield nom_fichier, numero, enregistrement
+
+
+def texte_contenu(charge_utile: dict[str, Any] | str) -> str:
+    if isinstance(charge_utile, dict):
+        return ", ".join(
+            f"{cle} = {valeur}" for cle, valeur in charge_utile.items())
+    return charge_utile
+
+
+def afficher_journal(
+        numero_journal: int,
+        nom_fichier: str,
+        numero_ligne: int,
+        enregistrement: EnregistrementJournal,
+) -> None:
+    adresse_ip, port, protocole = enregistrement["connection"]
+    print(f"\n- Log {numero_journal} ({nom_fichier}, ligne {numero_ligne}) -")
+    print(f"  Date        : {enregistrement['timestamp']:%d/%m/%Y %H:%M:%S}")
+    print(f"  Niveau      : {enregistrement['level']}")
+    print(f"  Adresse IP  : {adresse_ip}")
+    print(f"  Port        : {port}/{protocole}")
+    print(f"  Utilisateur : {enregistrement['user']}")
+    print(f"  Contenu     : {texte_contenu(enregistrement['payload'])}")
+    print(f"  Type        : {classer_evenement(enregistrement)}")
+
+
+def detail_lecture(fichiers: list[Path], nombre: int | None) -> None:
+    afficher_titre(f"{texte_nombre(nombre)} logs lus et nettoyés")
+    journaux = islice(journaux_nettoyes_avec_origine(fichiers), nombre)
+    for numero_journal, (nom_fichier, numero_ligne, enregistrement) in (
+            enumerate(journaux, start=1)):
+        afficher_journal(
+            numero_journal, nom_fichier, numero_ligne, enregistrement)
+
+    compteurs_raisons: defaultdict[str, int] = defaultdict(int)
+    for ligne in lire_plusieurs_fichiers(fichiers):
+        raison = raison_rejet(ligne)
+        if raison is not None:
+            compteurs_raisons[raison] += 1
+    afficher_titre("Lignes supprimées pendant le nettoyage")
+    for raison, nombre_lignes in compteurs_raisons.items():
+        print(f"  {raison:16} {nombre_lignes:4}")
+
+    afficher_titre(
+        f"{texte_nombre(nombre).replace('premiers', 'premières')} "
+        "lignes supprimées")
+    lignes_supprimees = (
+        (nom_fichier, numero, ligne, raison)
+        for nom_fichier, numero, ligne in lignes_avec_origine(fichiers)
+        if (raison := raison_rejet(ligne)) is not None
+    )
+    for nom_fichier, numero, ligne, raison in islice(
+            lignes_supprimees, nombre):
+        print(f"  {nom_fichier}, ligne {numero:>4} | {raison:16} | {ligne!r}")
+
+
+def detail_agregation(
+        fichiers: list[Path],
+        seuil: int,
+        ecart_maximal: int,
+        nombre: int | None,
+) -> None:
+    adresses_actives = adresses_ip_actives(nouveau_flux_journaux(fichiers))
+    afficher_titre("Adresses IP trouvées")
+    afficher_adresses("IP actives", adresses_actives)
+    afficher_adresses(
+        "IP avec erreurs",
+        adresses_ip_avec_erreurs(nouveau_flux_journaux(fichiers)),
+    )
+    afficher_adresses("Liste noire", LISTE_NOIRE)
+
+    afficher_titre("Comparaison avec la liste noire")
+    for nom_operation, resultat in comparer_liste_noire(
+            adresses_actives, LISTE_NOIRE).items():
+        afficher_adresses(nom_operation, resultat)
+
+    adresses_suspectes = detecter_force_brute(
+        nouveau_flux_journaux(fichiers),
+        seuil=seuil,
+        ecart_max_secondes=ecart_maximal,
+    )
+    afficher_titre(
+        f"{texte_nombre(nombre)} échecs de connexion des IP suspectes")
+    echecs_suspects = (
+        (nom_fichier, numero_ligne, enregistrement)
+        for nom_fichier, numero_ligne, enregistrement
+        in journaux_nettoyes_avec_origine(fichiers)
+        if enregistrement["connection"][0] in adresses_suspectes
+        and classer_evenement(enregistrement) == "échec de connexion"
+    )
+    for numero_journal, (nom_fichier, numero_ligne, enregistrement) in (
+            enumerate(islice(echecs_suspects, nombre), start=1)):
+        afficher_journal(
+            numero_journal, nom_fichier, numero_ligne, enregistrement)
+
+
+def detail_regles(
+        fichiers: list[Path],
+        seuil: int,
+        ecart_maximal: int,
+        nombre: int | None,
+) -> None:
+    adresses_suspectes = detecter_force_brute(
+        nouveau_flux_journaux(fichiers),
+        seuil=seuil,
+        ecart_max_secondes=ecart_maximal,
+    )
+    alertes = apply_security_rules(
+        regle_adresse_bannie,
+        regle_niveau_critique,
+        regle_port_non_autorise,
+        regle_echec_compte_privilegie,
+        enregistrements=nouveau_flux_journaux(fichiers),
+        liste_noire=LISTE_NOIRE | set(adresses_suspectes),
+        ports_autorises=frozenset({53, 80, 443}),
+        utilisateurs_surveilles=("admin", "root"),
+    )
+    afficher_titre(
+        f"{texte_nombre(nombre).replace('premiers', 'premières')} alertes")
+    for numero, (nom_regle, message) in enumerate(
+            islice(alertes, nombre), start=1):
+        nom_affiche = NOMS_REGLES.get(nom_regle, nom_regle)
+        print(f"{numero:>4} | {nom_affiche:28} | {message}")
+
+
+def detail_audit() -> None:
+    chemin_rapport = DOSSIER_RAPPORTS / "audit.txt"
+    afficher_titre(f"Contenu de {chemin_rapport}")
+    try:
+        print(chemin_rapport.read_text(encoding="utf-8"))
+    except OSError as erreur:
+        print(f"Impossible de lire le rapport : {erreur}")
 
 
 def etape_lecture(fichiers: list[Path]) -> None:
@@ -220,7 +423,7 @@ def executer_analyse(
 
 
 def afficher_menu() -> None:
-    print("\n        MENU          ")
+    print("\n MENU PROJET ")
     print("1. Lecture et nettoyage (modules 1 et 2)")
     print("2. Agrégation et détection (module 3)")
     print("3. Règles de sécurité (module 4)")
@@ -241,12 +444,18 @@ def lancer_menu(
         match choix:
             case "1":
                 etape_lecture(fichiers)
+                detail_lecture(fichiers, demander_nombre_lignes())
             case "2":
                 etape_agregation(fichiers, seuil, ecart_maximal)
+                detail_agregation(
+                    fichiers, seuil, ecart_maximal, demander_nombre_lignes())
             case "3":
                 etape_regles(fichiers, seuil, ecart_maximal)
+                detail_regles(
+                    fichiers, seuil, ecart_maximal, demander_nombre_lignes())
             case "4":
                 etape_audit(fichiers, seuil, ecart_maximal)
+                detail_audit()
             case "5":
                 executer_analyse(fichiers, seuil, ecart_maximal)
             case "6":
