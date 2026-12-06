@@ -134,14 +134,14 @@ if __name__ == "__main__":
         "2026-11-26 08:00:00 |  warning  |  10.0.0.1:80/tcp | "
         " Alice  |   Disque plein   "
     )
-    print("=== Normalisation (map) ===")
+    print("Normalisation (map) ")
     print("avant :", enregistrement_mal_forme)
     print(
         "après :",
         normaliser_enregistrement(enregistrement_mal_forme),
     )
  
-    print("\n=== Chaîne (filter + map) : cinq premiers journaux valides ===")
+    print("\n Chaîne (filter + map) : cinq premiers journaux valides ")
     journaux = construire_chaine_traitement(
         lire_plusieurs_fichiers(fichiers)
     )
@@ -166,7 +166,7 @@ if __name__ == "__main__":
         f"lignes éliminées : {total_lignes - total_valides}"
     )
  
-    print("\n=== Routage (match-case) ===")
+    print("\nRoutage (match-case) ")
     exemples = [
         "### entrée corrompue ###",
         "",

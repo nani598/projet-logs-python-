@@ -170,7 +170,7 @@ if __name__ == "__main__":
         if len(exemples[nom_regle]) < 3:
             exemples[nom_regle].append(message)
 
-    print("=== Résultat du moteur de règles ===")
+    print(" Résultat du moteur de règles ")
     for nom_regle, nombre in compteurs.items():
         print(f"\n{nom_regle} : {nombre} alerte(s)")
         for message in exemples[nom_regle]:

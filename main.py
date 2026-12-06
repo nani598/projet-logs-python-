@@ -447,13 +447,15 @@ def executer_analyse(
 
 
 def afficher_menu() -> None:
-    print("\n========== MENU ==========")
+    print("\n MENU ")
     print("1. Lecture et nettoyage (modules 1 et 2)")
     print("2. Agrégation et détection (module 3)")
     print("3. Règles de sécurité (module 4)")
     print("4. Audit globals / locals (module 4)")
     print("5. Tout exécuter")
     print("6. Afficher les premières lignes des journaux")
+    print("7. Générer les fichiers de journaux de test")
+
     print("0. Quitter")
 
 
@@ -484,6 +486,10 @@ def lancer_menu(
                 executer_analyse(fichiers, seuil, ecart_maximal)
             case "6":
                 afficher_journaux(fichiers, demander_nombre_lignes())
+            case "7":
+                print("Création des fichiers de test :")
+                generer_donnees_test()
+                fichiers[:] = sorted(DOSSIER_DONNEES.glob("*.log"))
             case "0":
                 print("Au revoir !")
                 break

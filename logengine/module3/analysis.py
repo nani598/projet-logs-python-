@@ -212,7 +212,7 @@ if __name__ == "__main__":
             lire_plusieurs_fichiers(FICHIERS)
         )
  
-    print("=== IP uniques ===")
+    print(" IP uniques ")
     adresses_avec_erreurs = adresses_ip_avec_erreurs(
         nouveau_flux_journaux())
     adresses_actives = adresses_ip_actives(nouveau_flux_journaux())
@@ -221,26 +221,26 @@ if __name__ == "__main__":
         f"IP ayant généré des erreurs : {len(adresses_avec_erreurs)}"
     )
  
-    print("\n=== Comparaison avec la liste noire (frozenset) ===")
+    print("\n Comparaison avec la liste noire (frozenset) ")
     print(f"Liste noire : {sorted(LISTE_NOIRE)}")
     for nom_operation, resultat in comparer_liste_noire(
             adresses_actives).items():
         print(f"{nom_operation:35} -> {len(resultat):2} IP", end="")
         print(f"  {sorted(resultat)}" if len(resultat) <= 4 else "")
  
-    print("\n=== Nombre de journaux par niveau (defaultdict) ===")
+    print("\n Nombre de journaux par niveau (defaultdict) ")
     for niveau, nombre in sorted(
             compter_par_champ(nouveau_flux_journaux(), "level").items()):
         print(f"{niveau:10} {nombre:5}")
  
-    print("\n=== Nombre de journaux par utilisateur (defaultdict) ===")
+    print("\n Nombre de journaux par utilisateur (defaultdict) ")
     for utilisateur, nombre in sorted(
             compter_par_champ(nouveau_flux_journaux(), "user").items()):
         print(f"{utilisateur:10} {nombre:5}")
  
     print(
-        "\n=== Détection de force brute "
-        "(5 échecs, espacés de 10 s max) ==="
+        "\n Détection de force brute "
+        "(5 échecs, espacés de 10 s max) "
     )
     adresses_suspectes = detecter_force_brute(
         nouveau_flux_journaux(), seuil=5, ecart_max_secondes=10)

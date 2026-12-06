@@ -102,20 +102,25 @@ projet_logs/
 │   └── server_2.log
 ├── logengine/
 │   ├── __init__.py
-│   ├── generator.py
-│   ├── ingestion.py
-│   ├── pipeline.py
-│   ├── analysis.py
-│   ├── rules.py
-│   └── audit.py
+│   ├── module1/
+│   │   ├── generator.py
+│   │   └── ingestion.py
+│   ├── module2/
+│   │   └── pipeline.py
+│   ├── module3/
+│   │   └── analysis.py
+│   └── module4/
+│       ├── audit.py
+│       └── rules.py
 ├── reports/
+│   ├── audit.txt
 │   └── rapport_final.ipynb
 └── tests/
     ├── test_generator.py
     └── test_rules.py
 ```
 
-- `generator.py` : crée les faux logs de test
+- `generator.py` : crée les logs de test (module 1)
 - `ingestion.py` (module 1) : lecture des fichiers avec `yield` et `yield from`, chaque ligne devient un dictionnaire, la connexion est un tuple (IP, port, protocole)
 - `pipeline.py` (module 2) : nettoyage avec `map`, `filter` et `lambda`, classement des logs avec `match-case`
 - `analysis.py` (module 3) : IP avec `set` et `frozenset`, comptages avec `defaultdict`, détection de force brute avec `while`, `for`, `break`, `continue` et le `else` de boucle
