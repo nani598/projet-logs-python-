@@ -79,7 +79,7 @@ def exporter_rapport_audit(
 
 # petite démo pour comparer la mémoire d'un générateur et d'une liste
 def _demonstration_audit() -> None:
-    from logengine.ingestion import lire_fichier_journal
+    from logengine.module1.ingestion import lire_fichier_journal
 
     chemin_journal = Path("data") / "server_1.log"
     # le générateur lit rien tant qu'on lui demande pas

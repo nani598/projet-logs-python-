@@ -8,7 +8,7 @@ from collections.abc import Iterator
 from pathlib import Path
 from typing import Any
 
-from logengine.analysis import (
+from logengine.module3.analysis import (
     LISTE_NOIRE,
     adresses_ip_actives,
     adresses_ip_avec_erreurs,
@@ -16,21 +16,21 @@ from logengine.analysis import (
     compter_par_champ,
     detecter_force_brute,
 )
-from logengine.audit import exporter_rapport_audit
-from logengine.generator import generer_fichier_journaux
-from logengine.ingestion import (
+from logengine.module4.audit import exporter_rapport_audit
+from logengine.module1.generator import generer_fichier_journaux
+from logengine.module1.ingestion import (
     EnregistrementJournal,
     analyser_ligne,
     lire_fichier_journal,
     lire_plusieurs_fichiers,
 )
-from logengine.pipeline import (
+from logengine.module2.pipeline import (
     NIVEAUX_VALIDES,
     classer_evenement,
     construire_chaine_traitement,
     normaliser_enregistrement,
 )
-from logengine.rules import (
+from logengine.module4.rules import (
     apply_security_rules,
     compter_alertes_securite,
     regle_adresse_bannie,

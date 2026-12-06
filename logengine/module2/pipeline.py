@@ -119,7 +119,7 @@ def classer_evenement(
  
  
 # petite démo quand on lance le fichier directement :
-# python -m logengine.pipeline
+# python -m logengine.module2.pipeline
 if __name__ == "__main__":
     from pathlib import Path
  
