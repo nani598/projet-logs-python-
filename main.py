@@ -42,6 +42,7 @@ from logengine.rules import (
 DOSSIER_DONNEES = Path("data")
 DOSSIER_RAPPORTS = Path("reports")
 
+# noms plus lisibles pour afficher les règles
 NOMS_REGLES = {
     "regle_adresse_bannie": "Adresse bannie",
     "regle_niveau_critique": "Niveau critique",
@@ -90,6 +91,8 @@ def afficher_titre(texte: str) -> None:
     print(f"\n{texte}")
 
 
+# un générateur se parcourt qu'une fois, donc on en recrée un
+# à chaque étape au lieu de tout garder dans une liste
 def nouveau_flux_journaux(
         fichiers: list[Path],
 ) -> Iterator[EnregistrementJournal]:
@@ -124,7 +127,10 @@ def texte_nombre(nombre: int | None) -> str:
     return "Tous les" if nombre is None else f"Les {nombre} premiers"
 
 
-def afficher_adresses(titre: str, adresses: set[str] | frozenset[str]) -> None:
+def afficher_adresses(
+        titre: str,
+        adresses: set[str] | frozenset[str],
+) -> None:
     adresses_triees = sorted(adresses, key=ipaddress.ip_address)
     contenu = ", ".join(adresses_triees) or "aucune"
     print(textwrap.fill(
@@ -181,7 +187,9 @@ def afficher_journal(
         enregistrement: EnregistrementJournal,
 ) -> None:
     adresse_ip, port, protocole = enregistrement["connection"]
-    print(f"\n- Log {numero_journal} ({nom_fichier}, ligne {numero_ligne}) -")
+    print(
+        f"\n--- Log {numero_journal} "
+        f"({nom_fichier}, ligne {numero_ligne}) ---")
     print(f"  Date        : {enregistrement['timestamp']:%d/%m/%Y %H:%M:%S}")
     print(f"  Niveau      : {enregistrement['level']}")
     print(f"  Adresse IP  : {adresse_ip}")
@@ -261,6 +269,7 @@ def detail_agregation(
             numero_journal, nom_fichier, numero_ligne, enregistrement)
 
 
+# choix 3 du menu : les alertes une par une
 def detail_regles(
         fichiers: list[Path],
         seuil: int,
@@ -284,12 +293,14 @@ def detail_regles(
     )
     afficher_titre(
         f"{texte_nombre(nombre).replace('premiers', 'premières')} alertes")
+    # islice prend que les N premières alertes, le reste est pas calculé
     for numero, (nom_regle, message) in enumerate(
             islice(alertes, nombre), start=1):
         nom_affiche = NOMS_REGLES.get(nom_regle, nom_regle)
         print(f"{numero:>4} | {nom_affiche:28} | {message}")
 
 
+# choix 4 du menu : on relit le rapport écrit par audit.py
 def detail_audit() -> None:
     chemin_rapport = DOSSIER_RAPPORTS / "audit.txt"
     afficher_titre(f"Contenu de {chemin_rapport}")
@@ -359,23 +370,29 @@ def etape_agregation(
     )
 
 
+# module 4 : règles de sécurité (rules.py)
 def etape_regles(
         fichiers: list[Path],
         seuil: int,
         ecart_maximal: int,
 ) -> None:
     afficher_titre("Règles de sécurité")
+    # on récupère les attaquants trouvés au module 3
     adresses_suspectes = detecter_force_brute(
         nouveau_flux_journaux(fichiers),
         seuil=seuil,
         ecart_max_secondes=ecart_maximal,
     )
     compteurs_alertes = compter_alertes_securite(
+        # les 4 règles vont dans *args, on passe les fonctions
+        # sans les appeler
         regle_adresse_bannie,
         regle_niveau_critique,
         regle_port_non_autorise,
         regle_echec_compte_privilegie,
         enregistrements=nouveau_flux_journaux(fichiers),
+        # la config va dans **kwargs, on ajoute les attaquants
+        # à la liste noire (d'où les 170 ip bannies)
         liste_noire=LISTE_NOIRE | set(adresses_suspectes),
         ports_autorises=frozenset({53, 80, 443}),
         utilisateurs_surveilles=("admin", "root"),
@@ -385,6 +402,9 @@ def etape_regles(
         print(f"  {nom_affiche:28} {nombre:4} alerte(s)")
 
 
+# module 4 : audit avec globals() et locals() (audit.py)
+# on appelle locals() ici pour avoir les variables de l'analyse
+# dans le rapport
 def etape_audit(
         fichiers: list[Path],
         seuil: int,
@@ -398,6 +418,8 @@ def etape_audit(
         seuil=seuil,
         ecart_max_secondes=ecart_maximal,
     )
+    # globals() c'est les variables de main.py,
+    # locals() celles de cette fonction
     chemin_rapport = exporter_rapport_audit(
         globals(),
         locals(),
@@ -423,7 +445,7 @@ def executer_analyse(
 
 
 def afficher_menu() -> None:
-    print("\n MENU PROJET ")
+    print("\n========== MENU ==========")
     print("1. Lecture et nettoyage (modules 1 et 2)")
     print("2. Agrégation et détection (module 3)")
     print("3. Règles de sécurité (module 4)")
@@ -433,6 +455,7 @@ def afficher_menu() -> None:
     print("0. Quitter")
 
 
+# le menu : while True + match-case, on sort avec break (choix 0)
 def lancer_menu(
         fichiers: list[Path],
         seuil: int,
@@ -463,10 +486,12 @@ def lancer_menu(
             case "0":
                 print("Au revoir !")
                 break
+            # n'importe quel autre choix
             case _:
                 print("Choix invalide : entrez un nombre entre 0 et 6.")
 
 
+# point d'entrée : on vérifie tout avant de lancer l'analyse
 def principal() -> int:
     arguments = lire_arguments()
 
@@ -497,6 +522,8 @@ def principal() -> int:
         print("Le seuil doit être >= 1 et l'écart maximal >= 0.")
         return 1
 
+    # si ça plante pendant l'analyse on affiche un message
+    # au lieu d'une erreur python
     try:
         if arguments.menu:
             lancer_menu(fichiers, arguments.seuil, arguments.ecart_maximal)
