@@ -12,7 +12,7 @@ SEPARATEUR = " | "
 NOMBRE_CHAMPS = 5
 FORMAT_HORODATAGE = "%Y-%m-%d %H:%M:%S"
 
-
+# lecture en flux  yield transmet les lignes une par une.
 def lire_fichier_journal(chemin: str | Path) -> Iterator[str]:
     with open(chemin, encoding="utf-8") as fichier:
         for ligne in fichier:
@@ -24,6 +24,7 @@ def lire_plusieurs_fichiers(
 ) -> Iterator[str]:
     for chemin in chemins:
         try:
+            # enchaîne  fichiers sans créer de liste intermédiaire
             yield from lire_fichier_journal(chemin)
         except FileNotFoundError:
             print(
@@ -44,7 +45,7 @@ def analyser_charge_utile(brut: str) -> dict[str, Any] | str:
         return brut
     return donnees if isinstance(donnees, dict) else brut
 
-
+# parsing : transforme  ligne brute en enregistrement structuré
 def analyser_ligne(ligne: str) -> EnregistrementJournal | None:
     champs = ligne.split(SEPARATEUR)
     if len(champs) != NOMBRE_CHAMPS:
@@ -62,6 +63,7 @@ def analyser_ligne(ligne: str) -> EnregistrementJournal | None:
             "payload": analyser_charge_utile(charge_utile),
         }
     except ValueError:
+        #  pipeline écarte les lignes invalides plus tard
         return None
 
 

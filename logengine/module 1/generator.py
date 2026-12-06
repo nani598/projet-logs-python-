@@ -24,7 +24,7 @@ MESSAGES_TEXTE: tuple[str, ...] = (
     "Fuite mémoire suspectée",
 )
 
-
+# format commun aux logs générés et attendu pour le parsing
 def _formater_ligne(
         horodatage: datetime,
         niveau: str,
@@ -54,7 +54,7 @@ def _charge_utile_aleatoire(niveau: str) -> str:
     }
     return json.dumps(donnees)
 
-
+# rafale de connexions échouées rapprochées 
 def _rafale_force_brute(
         horodatage: datetime,
         nombre_tentatives: int,
@@ -83,18 +83,22 @@ def generer_fichier_journaux(
         graine: int | None = 42,
 ) -> int:
     if graine is not None:
+     # même graine : mêmes tirages et mêmes logs
         random.seed(graine)
+    # prépare le dossier; initialisation le compteur de lignes
 
     chemin = Path(chemin)
     chemin.parent.mkdir(parents=True, exist_ok=True)
     horodatage = datetime(2026, 11, 26, 8, 0, 0)
     lignes_ecrites = 0
+    #génère + écrit  événements ligne par ligne
 
     with chemin.open("w", encoding="utf-8") as fichier:
         while lignes_ecrites < nombre_lignes:
             horodatage += timedelta(seconds=random.randint(1, 30))
             tirage = random.random()
-
+ # ces seuils choisissent le type d'événement à chaque tirage
+            # une rafale ajoute plusieurs lignes, donc les proportions finales diffèrent
             if tirage < 0.03:
                 lignes = [""]
             elif tirage < 0.06:
@@ -124,6 +128,7 @@ def generer_fichier_journaux(
                 ]
 
             for ligne in lignes[:nombre_lignes - lignes_ecrites]:
+                #limite une rafale au nombre de lignes restantes.
                 fichier.write(ligne + "\n")
                 lignes_ecrites += 1
 
@@ -131,6 +136,7 @@ def generer_fichier_journaux(
 
 
 if __name__ == "__main__":
+        # génère deux fichiers de démonstration avec  graines fixes
     for nom_fichier, taille in (
             ("server_1.log", 1000), ("server_2.log", 500)):
         nombre_genere = generer_fichier_journaux(
