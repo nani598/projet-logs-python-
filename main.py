@@ -1,7 +1,5 @@
 import argparse
-import ipaddress
 import sys
-import textwrap
 from collections import defaultdict
 from itertools import islice
 from collections.abc import Iterator
@@ -16,7 +14,7 @@ from logengine.module3.analysis import (
     compter_par_champ,
     detecter_force_brute,
 )
-from logengine.module4.audit import exporter_rapport_audit
+from logengine.module4.audit import exporter_rapport_audit, resumer_audit
 from logengine.module1.generator import generer_fichier_journaux
 from logengine.module1.ingestion import (
     EnregistrementJournal,
@@ -31,7 +29,6 @@ from logengine.module2.pipeline import (
     normaliser_enregistrement,
 )
 from logengine.module4.rules import (
-    apply_security_rules,
     compter_alertes_securite,
     regle_adresse_bannie,
     regle_echec_compte_privilegie,
@@ -127,20 +124,6 @@ def texte_nombre(nombre: int | None) -> str:
     return "Tous les" if nombre is None else f"Les {nombre} premiers"
 
 
-def afficher_adresses(
-        titre: str,
-        adresses: set[str] | frozenset[str],
-) -> None:
-    adresses_triees = sorted(adresses, key=ipaddress.ip_address)
-    contenu = ", ".join(adresses_triees) or "aucune"
-    print(textwrap.fill(
-        f"{titre} ({len(adresses)}) : {contenu}",
-        width=100,
-        initial_indent="  ",
-        subsequent_indent="      ",
-    ))
-
-
 def raison_rejet(ligne: str) -> str | None:
     if not ligne.strip():
         return "ligne vide"
@@ -227,87 +210,6 @@ def detail_lecture(fichiers: list[Path], nombre: int | None) -> None:
     for nom_fichier, numero, ligne, raison in islice(
             lignes_supprimees, nombre):
         print(f"  {nom_fichier}, ligne {numero:>4} | {raison:16} | {ligne!r}")
-
-
-def detail_agregation(
-        fichiers: list[Path],
-        seuil: int,
-        ecart_maximal: int,
-        nombre: int | None,
-) -> None:
-    adresses_actives = adresses_ip_actives(nouveau_flux_journaux(fichiers))
-    afficher_titre("Adresses IP trouvées")
-    afficher_adresses("IP actives", adresses_actives)
-    afficher_adresses(
-        "IP avec erreurs",
-        adresses_ip_avec_erreurs(nouveau_flux_journaux(fichiers)),
-    )
-    afficher_adresses("Liste noire", LISTE_NOIRE)
-
-    afficher_titre("Comparaison avec la liste noire")
-    for nom_operation, resultat in comparer_liste_noire(
-            adresses_actives, LISTE_NOIRE).items():
-        afficher_adresses(nom_operation, resultat)
-
-    adresses_suspectes = detecter_force_brute(
-        nouveau_flux_journaux(fichiers),
-        seuil=seuil,
-        ecart_max_secondes=ecart_maximal,
-    )
-    afficher_titre(
-        f"{texte_nombre(nombre)} échecs de connexion des IP suspectes")
-    echecs_suspects = (
-        (nom_fichier, numero_ligne, enregistrement)
-        for nom_fichier, numero_ligne, enregistrement
-        in journaux_nettoyes_avec_origine(fichiers)
-        if enregistrement["connection"][0] in adresses_suspectes
-        and classer_evenement(enregistrement) == "échec de connexion"
-    )
-    for numero_journal, (nom_fichier, numero_ligne, enregistrement) in (
-            enumerate(islice(echecs_suspects, nombre), start=1)):
-        afficher_journal(
-            numero_journal, nom_fichier, numero_ligne, enregistrement)
-
-
-# choix 3 du menu : les alertes une par une
-def detail_regles(
-        fichiers: list[Path],
-        seuil: int,
-        ecart_maximal: int,
-        nombre: int | None,
-) -> None:
-    adresses_suspectes = detecter_force_brute(
-        nouveau_flux_journaux(fichiers),
-        seuil=seuil,
-        ecart_max_secondes=ecart_maximal,
-    )
-    alertes = apply_security_rules(
-        regle_adresse_bannie,
-        regle_niveau_critique,
-        regle_port_non_autorise,
-        regle_echec_compte_privilegie,
-        enregistrements=nouveau_flux_journaux(fichiers),
-        liste_noire=LISTE_NOIRE | set(adresses_suspectes),
-        ports_autorises=frozenset({53, 80, 443}),
-        utilisateurs_surveilles=("admin", "root"),
-    )
-    afficher_titre(
-        f"{texte_nombre(nombre).replace('premiers', 'premières')} alertes")
-    # islice prend que les N premières alertes, le reste est pas calculé
-    for numero, (nom_regle, message) in enumerate(
-            islice(alertes, nombre), start=1):
-        nom_affiche = NOMS_REGLES.get(nom_regle, nom_regle)
-        print(f"{numero:>4} | {nom_affiche:28} | {message}")
-
-
-# choix 4 du menu : on relit le rapport écrit par audit.py
-def detail_audit() -> None:
-    chemin_rapport = DOSSIER_RAPPORTS / "audit.txt"
-    afficher_titre(f"Contenu de {chemin_rapport}")
-    try:
-        print(chemin_rapport.read_text(encoding="utf-8"))
-    except OSError as erreur:
-        print(f"Impossible de lire le rapport : {erreur}")
 
 
 def etape_lecture(fichiers: list[Path]) -> None:
@@ -418,6 +320,9 @@ def etape_audit(
         seuil=seuil,
         ecart_max_secondes=ecart_maximal,
     )
+    # à l'écran on affiche juste un résumé, le détail est dans le fichier
+    afficher_titre("Audit")
+    print(resumer_audit(globals(), locals()))
     # globals() c'est les variables de main.py,
     # locals() celles de cette fonction
     chemin_rapport = exporter_rapport_audit(
@@ -425,12 +330,7 @@ def etape_audit(
         locals(),
         DOSSIER_RAPPORTS / "audit.txt",
     )
-    afficher_titre("Audit")
-    print(
-        f"{len(adresses_actives)} IP, {len(compteurs_niveaux)} niveaux et "
-        f"{len(adresses_suspectes)} IP suspectes enregistrés dans l'audit"
-    )
-    print(f"Rapport enregistré : {chemin_rapport}")
+    print(f"Rapport complet : {chemin_rapport}")
 
 
 def executer_analyse(
@@ -470,15 +370,10 @@ def lancer_menu(
                 detail_lecture(fichiers, demander_nombre_lignes())
             case "2":
                 etape_agregation(fichiers, seuil, ecart_maximal)
-                detail_agregation(
-                    fichiers, seuil, ecart_maximal, demander_nombre_lignes())
             case "3":
                 etape_regles(fichiers, seuil, ecart_maximal)
-                detail_regles(
-                    fichiers, seuil, ecart_maximal, demander_nombre_lignes())
             case "4":
                 etape_audit(fichiers, seuil, ecart_maximal)
-                detail_audit()
             case "5":
                 executer_analyse(fichiers, seuil, ecart_maximal)
             case "6":

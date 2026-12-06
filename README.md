@@ -59,14 +59,9 @@ python main.py --menu
 0. Quitter
 ```
 
-Pour les choix 1 à 4, on a d'abord un résumé puis le détail :
+Le choix 1 affiche d'abord un résumé, puis les logs lus et nettoyés champ par champ, et les lignes supprimées avec la raison. Le programme demande combien en afficher : un nombre, `tout`, ou juste Entrée (10 par défaut).
 
-- 1 : les logs lus et nettoyés, champ par champ, puis les lignes supprimées avec la raison
-- 2 : les IP trouvées, les comparaisons avec la liste noire et les échecs de connexion des IP suspectes
-- 3 : les alertes une par une
-- 4 : le contenu de `reports/audit.txt`
-
-Le programme demande combien de lignes afficher. On peut taper un nombre, `tout`, ou juste Entrée (10 par défaut).
+Les choix 2, 3 et 4 affichent seulement un résumé. Pour l'audit, le rapport complet est enregistré dans `reports/audit.txt`.
 
 Le choix 6 montre les lignes brutes des fichiers, sans traitement. C'est pratique pour comparer avec le choix 1.
 

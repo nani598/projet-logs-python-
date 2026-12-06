@@ -62,7 +62,7 @@ def categorie_variable(valeur: Any) -> str:
             return "données"
 
 
-def formater_globales(contexte_global: dict[str, Any]) -> str:
+def ranger_globales(contexte_global: dict[str, Any]) -> dict[str, list[str]]:
     noms_par_categorie: dict[str, list[str]] = {
         "données": [], "fonctions": [], "modules": [],
         "classes et types": [],
@@ -70,19 +70,28 @@ def formater_globales(contexte_global: dict[str, Any]) -> str:
     for nom, valeur in sorted(contexte_global.items()):
         if not nom.startswith("_"):
             noms_par_categorie[categorie_variable(valeur)].append(nom)
+    return noms_par_categorie
 
+
+def compter_globales(noms_par_categorie: dict[str, list[str]]) -> str:
     total = sum(len(noms) for noms in noms_par_categorie.values())
-    resume = ", ".join(
+    detail = ", ".join(
         f"{len(noms)} {categorie}"
         for categorie, noms in noms_par_categorie.items()
     )
+    return f"{total} variables ({detail})"
+
+
+def formater_globales(contexte_global: dict[str, Any]) -> str:
+    noms_par_categorie = ranger_globales(contexte_global)
     # pour les données on garde le tableau complet,
     # pour le reste on liste juste les noms
     donnees = {
         nom: contexte_global[nom] for nom in noms_par_categorie["données"]
     }
     parties = [
-        f"VARIABLES GLOBALES (globals) : {total} variables\n  {resume}",
+        "VARIABLES GLOBALES (globals) : "
+        f"{compter_globales(noms_par_categorie)}",
         formater_section("Données", auditer_contexte(donnees)),
     ]
     for categorie in ("fonctions", "modules", "classes et types"):
@@ -94,6 +103,23 @@ def formater_globales(contexte_global: dict[str, Any]) -> str:
         ))
     return "\n\n".join(parties)
 
+
+
+# résumé court pour l'écran : les locales et le nombre de globales
+def resumer_audit(
+        contexte_global: dict[str, Any],
+        contexte_local: dict[str, Any],
+) -> str:
+    entrees = auditer_contexte(contexte_local)
+    largeur = max([0] + [len(entree[0]) for entree in entrees])
+    lignes = ["Variables locales de l'analyse :"]
+    for nom, nom_type, taille_octets, _ in entrees:
+        lignes.append(
+            f"  {nom:{largeur}}  {nom_type:12} {taille_octets:>6} octets")
+    lignes.append(
+        "Variables globales : "
+        f"{compter_globales(ranger_globales(contexte_global))}")
+    return "\n".join(lignes)
 
 
 # attention locals() dépend de l'endroit où on l'appelle,
