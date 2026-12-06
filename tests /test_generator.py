@@ -2,7 +2,7 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from logengine.generator import generer_fichier_journaux
+from logengine.module1.generator import generer_fichier_journaux
 
 
 class TestsGenerationJournaux(unittest.TestCase):
